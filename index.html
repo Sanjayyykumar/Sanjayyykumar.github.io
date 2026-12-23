@@ -35,7 +35,7 @@
 <link rel="preload" href="fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/avatar/base.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=3">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -66,6 +66,7 @@
     <a href="#work">Work</a>
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
+    <a class="only-menu" href="freelance/">Freelance work</a>
     <a class="pill" href="assets/Sanjay_Kumar_S_Resume.pdf" download="Sanjay_Kumar_S_Resume.pdf"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3" />
   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
   <path d="m7 10 5 5 5-5" /></svg> Résumé</a>
@@ -76,6 +77,7 @@
 
 <!-- HERO -->
 <section class="hero">
+  <nav class="view-switch career" aria-label="Choose a view"><a href="./" data-side="career" aria-current=page>Career</a><span class="vs-track" aria-hidden="true"><i></i></span><a href="./freelance/" data-side="freelance">Freelance</a></nav>
   <div class="hero-grid">
     <div class="hero-copy">
       <div class="status" data-reveal>
@@ -372,12 +374,25 @@
     <h2 class="title" data-reveal>Built after hours, <em>polished anyway.</em></h2>
     <div class="work-list">
       <div class="project" data-reveal>
+        <a class="shot" href="orderflow/" target="_blank" rel="noopener noreferrer" aria-label="Open OrderFlow (new tab)">
+          <img class="a" src="img/projects/orderflow.webp" alt="OrderFlow showing a confirmed order moving through stock and payment" width="1260" height="709" loading="lazy" decoding="async"><img class="b" src="img/projects/orderflow-2.webp" alt="OrderFlow showing a declined card, with the stock put back" width="1260" height="709" loading="lazy" decoding="async">
+          <span class="open"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></span>
+        </a>
+        <div>
+          <div class="project-no"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15" /><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /><path d="m3.3 7 8.7 5 8.7-5" /><path d="M12 22V12" /></svg> 01 · Java backend</div>
+          <h3>OrderFlow</h3>
+          <p>An order system in three Spring Boot services that talk over Kafka. It never oversells, never charges one order twice, and keeps orders safe when a service goes down. The demo shows each step in plain words.</p>
+          <div class="chips"><span class="tag"><svg class="ic" style="color:#8fd3c4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /></svg>Java 21</span><span class="tag"><svg class="ic" style="color:#8fd3c4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /></svg>Spring Boot</span><span class="tag"><svg class="ic" style="color:#8fd3c4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /></svg>Kafka</span><span class="tag"><svg class="ic" style="color:#8fd3c4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /></svg>PostgreSQL</span><span class="tag"><svg class="ic" style="color:#8fd3c4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /></svg>React</span><span class="tag"><svg class="ic" style="color:#8fd3c4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /></svg>Docker</span></div>
+          <div class="links"><a class="link" href="orderflow/" target="_blank" rel="noopener noreferrer">Open the demo <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a></div>
+        </div>
+      </div>
+      <div class="project" data-reveal>
         <a class="shot" href="https://sanjayyykumar.github.io/Offers-OSS/" target="_blank" rel="noopener noreferrer" aria-label="Open Offers OSS (new tab)">
           <img class="a" src="img/projects/offers-oss.webp?v=2" alt="Offers OSS dashboard with a daily goal ring, streak and reply rate, on demo data" width="1260" height="709" loading="lazy" decoding="async"><img class="b" src="img/projects/offers-oss-2.webp?v=2" alt="Offers OSS pipeline board with demo job applications sorted by stage" width="1260" height="709" loading="lazy" decoding="async">
           <span class="open"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></span>
         </a>
         <div>
-          <div class="project-no"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" /></svg> 01 · AI product</div>
+          <div class="project-no"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" /></svg> 02 · AI product</div>
           <h3>Offers OSS</h3>
           <p>A job-hunt system that puts you, not a bot, in charge. It scores each job description on your own machine, hands any AI a small packet instead of your whole resume, and keeps Excel and a live dashboard in step.</p>
           <div class="chips"><span class="tag"><svg class="ic" style="color:#8fd3c4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /></svg>Python</span><span class="tag"><svg class="ic" style="color:#8fd3c4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /></svg>AI workflow</span><span class="tag"><svg class="ic" style="color:#8fd3c4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /></svg>Excel + dashboard</span><span class="tag"><svg class="ic" style="color:#8fd3c4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /></svg>Open source</span></div>
@@ -394,7 +409,7 @@
   <line x1="8" x2="8" y1="9" y2="13" />
   <line x1="15" x2="15.01" y1="12" y2="12" />
   <line x1="18" x2="18.01" y1="10" y2="10" />
-  <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /></svg> 02 · Game</div>
+  <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /></svg> 03 · Game</div>
           <h3>Jungle BOXOO</h3>
           <p>A jungle take on dots &amp; boxes with 50 trial levels, a daily challenge and three AI bosses. The hardest one plans its endgame with exact search. Works offline, in English and Hindi.</p>
           <div class="chips"><span class="tag"><svg class="ic" style="color:#8fd3c4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /></svg>JavaScript</span><span class="tag"><svg class="ic" style="color:#8fd3c4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /></svg>Game AI</span><span class="tag"><svg class="ic" style="color:#8fd3c4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /></svg>Offline PWA</span><span class="tag"><svg class="ic" style="color:#8fd3c4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /></svg>Motion design</span></div>
@@ -407,7 +422,7 @@
           <span class="open"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></span>
         </a>
         <div>
-          <div class="project-no"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8" /><rect width="16" height="12" x="4" y="8" rx="2" /><path d="M2 14h2" /><path d="M20 14h2" /><path d="M15 13v2" /><path d="M9 13v2" /></svg> 03 · AI agents</div>
+          <div class="project-no"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8" /><rect width="16" height="12" x="4" y="8" rx="2" /><path d="M2 14h2" /><path d="M20 14h2" /><path d="M15 13v2" /><path d="M9 13v2" /></svg> 04 · AI agents</div>
           <h3>AI Essentials</h3>
           <p>One folder that gives every coding agent the same skills, rules and quality checks, so Claude, Gemini, Codex and Cursor all work the same way. One command sets it up on a new laptop.</p>
           <div class="chips"><span class="tag"><svg class="ic" style="color:#8fd3c4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /></svg>Agent skills</span><span class="tag"><svg class="ic" style="color:#8fd3c4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /></svg>Python</span><span class="tag"><svg class="ic" style="color:#8fd3c4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /></svg>Quality gates</span><span class="tag"><svg class="ic" style="color:#8fd3c4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /></svg>Open source</span></div>
@@ -420,7 +435,7 @@
           <span class="open"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></span>
         </a>
         <div>
-          <div class="project-no"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M7 3v18" /><path d="M3 7.5h4" /><path d="M3 12h18" /><path d="M3 16.5h4" /><path d="M17 3v18" /><path d="M17 7.5h4" /><path d="M17 16.5h4" /></svg> 04 · Motion</div>
+          <div class="project-no"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M7 3v18" /><path d="M3 7.5h4" /><path d="M3 12h18" /><path d="M3 16.5h4" /><path d="M17 3v18" /><path d="M17 7.5h4" /><path d="M17 16.5h4" /></svg> 05 · Motion</div>
           <h3>Video Generations</h3>
           <p>Write a short JSON file, run one command, and get a voiced, captioned and mixed video. It runs offline on an ordinary laptop, with no GPU and no API key.</p>
           <div class="chips"><span class="tag"><svg class="ic" style="color:#8fd3c4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /></svg>Python</span><span class="tag"><svg class="ic" style="color:#8fd3c4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /></svg>FFmpeg</span><span class="tag"><svg class="ic" style="color:#8fd3c4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /></svg>Text to speech</span><span class="tag"><svg class="ic" style="color:#8fd3c4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /></svg>Open source</span></div>
@@ -433,7 +448,7 @@
           <span class="open"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></span>
         </a>
         <div>
-          <div class="project-no"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6" /><path d="M12 19h8" /></svg> 05 · MCP server</div>
+          <div class="project-no"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6" /><path d="M12 19h8" /></svg> 06 · MCP server</div>
           <h3>Gemini Media Kit</h3>
           <p>Google's Gemini, image and Veo video models from Claude, Cursor or the terminal. Plain Python with nothing extra to install, and it switches model when one is busy.</p>
           <div class="chips"><span class="tag"><svg class="ic" style="color:#8fd3c4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /></svg>MCP</span><span class="tag"><svg class="ic" style="color:#8fd3c4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /></svg>Python</span><span class="tag"><svg class="ic" style="color:#8fd3c4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /></svg>Gemini API</span><span class="tag"><svg class="ic" style="color:#8fd3c4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /></svg>Open source</span></div>
@@ -621,5 +636,6 @@
 </footer>
 
 <script src="js/main.js" defer></script>
+<script src="js/view-switch.js" defer></script>
 </body>
 </html>
