@@ -263,6 +263,10 @@ h2.title em { font-style: italic; color: var(--accent); }
 .project .link { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; font-family: var(--mono); font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; border-bottom: 1px solid var(--line-2); padding-bottom: 6px; transition: border-color .3s, color .3s, gap .4s var(--ease); }
 .project .link:hover { color: var(--accent); border-color: var(--accent); gap: 16px; }
 .project .link .ic { width: 16px; height: 16px; }
+.project .links { display: flex; flex-wrap: wrap; gap: 0 28px; }
+.earlier { margin-top: clamp(56px, 8vh, 96px); color: var(--muted); }
+.earlier a { color: var(--ink); border-bottom: 1px solid var(--line-2); transition: color .3s, border-color .3s; }
+.earlier a:hover { color: var(--accent); border-color: var(--accent); }
 .more { margin-top: 64px; display: flex; justify-content: center; }
 
 /* ---------- about ---------- */
@@ -432,7 +436,7 @@ a.v { transition: color .3s; } a.v:hover { color: var(--accent); }
 /* project shots: second screen crossfades on hover / focus (auto-cycles on touch) */
 .shot img.b { position: absolute; inset: 0; opacity: 0; transition: opacity .8s var(--ease), transform 1.4s var(--ease), filter .8s; }
 .shot:hover img.b, .shot:focus-visible img.b { opacity: 1; }
-@media (hover: none) { .shot img.b { animation: altswap 9s ease-in-out infinite; } .project:nth-child(2) .shot img.b { animation-delay: 3s; } .project:nth-child(3) .shot img.b { animation-delay: 6s; } }
+@media (hover: none) { .shot img.b { animation: altswap 9s ease-in-out infinite; } .project:nth-child(2) .shot img.b { animation-delay: 3s; } .project:nth-child(3) .shot img.b { animation-delay: 6s; } .project:nth-child(4) .shot img.b { animation-delay: 1.5s; } .project:nth-child(5) .shot img.b { animation-delay: 4.5s; } }
 @keyframes altswap { 0%, 38% { opacity: 0; } 50%, 88% { opacity: 1; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .shot img.b { animation: none; } }
 
