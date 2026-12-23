@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sandhya Apartments</title>
+<meta name="description" content="Sixteen floors facing west in north Bengaluru. Pick a floor and see what is left.">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+  <a class="logo" href="#main">Sandhya</a>
+  <nav class="links" id="nav" aria-label="Main"><a href="#homes">Homes</a><a href="#cost">Monthly cost</a><a href="#near">What is near</a><a href="#see">Visit the site</a></nav><button class="burger" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+</div></header>
+<main id="main">
+<section class="hero" id="homes">
+  <div class="left"><h1>Sixteen floors that face the sunset</h1><p>Point at a floor to see the homes on it.</p>
+    <div class="panel" aria-live="polite"><div class="pick"><button id="down" aria-label="One floor down">−</button><h2 id="fl"></h2><button id="up" aria-label="One floor up">+</button></div><ul id="units"></ul></div>
+  </div>
+  <div class="tower"><div class="fit"><img src="img/tower.webp" width="1500" height="1700" fetchpriority="high" alt="A sixteen floor apartment tower at dusk with lit windows, trees and a pool"><svg id="map" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div></div>
+</section>
+<section class="room"><img src="img/room.webp" width="1400" height="900" loading="lazy" alt="Living room with a blue sofa, wooden floor and a tall window with an orange evening sky"><div class="wrap"><h2>Light until six thirty</h2><p>Every living room has a west window that is three metres wide and starts at your ankles. Deep balconies keep the afternoon out.</p></div></section>
+<section id="cost" class="cost"><div class="wrap two"><div><h2>What it costs each month</h2><p>Move the sliders. The figure is an estimate, and your bank decides the final rate.</p><p class="emi"><span id="emi"></span> a month</p><div class="split" id="split"></div></div>
+  <form id="calc"><label for="pr">Price of the home <output id="prO"></output></label><input id="pr" type="range" min="70" max="240" value="118"><label for="dn">You pay now <output id="dnO"></output></label><input id="dn" type="range" min="10" max="60" step="5" value="20"><label for="rt">Interest rate <output id="rtO"></output></label><input id="rt" type="range" min="7" max="11" step="0.1" value="8.5"><label for="yr">Years to repay <output id="yrO"></output></label><input id="yr" type="range" min="5" max="30" value="20"></form></div></section>
+<section id="near" class="near"><div class="wrap"><h2>Minutes from the front gate</h2><ul id="mins"></ul></div></section>
+<section class="amen"><div class="wrap two"><h2>Shared by 44 homes</h2><ul id="am"></ul></div></section>
+<section id="see" class="see"><div class="wrap two"><div><h2>Come at five in the evening</h2><p>That is when the building makes sense. We will show you the floor you picked, then the model flat.</p></div>
+<form data-done="Visit requested. We will call to fix the time."><div><label for="nm">Your name</label><input id="nm" required autocomplete="name" data-msg="tell us your name."></div><div><label for="ph">Mobile number</label><input id="ph" type="tel" required autocomplete="tel" pattern="[0-9+ ]{10,15}" data-msg="enter a 10 digit number."></div><div><label for="fx">Floor you like</label><input id="fx" readonly></div><button class="btn">Ask for a visit</button></form></div></section>
+</main>
+<footer><div class="wrap foot"><b>Sandhya</b><span>Sample website by Idharyn Labs. The building, homes and prices are made up.</span></div></footer>
+<script src="kit.js"></script><script>const FLOORS=[[[30.92,74.38],[64.57,73.32],[64.52,69.89],[30.99,70.51]],[[30.99,70.51],[64.52,69.89],[64.48,66.49],[31.06,66.67]],[[31.06,66.67],[64.48,66.49],[64.43,63.11],[31.13,62.86]],[[31.13,62.86],[64.43,63.11],[64.38,59.75],[31.2,59.08]],[[31.2,59.08],[64.38,59.75],[64.33,56.41],[31.27,55.32]],[[31.27,55.32],[64.33,56.41],[64.28,53.1],[31.34,51.6]],[[31.34,51.6],[64.28,53.1],[64.24,49.81],[31.41,47.9]],[[31.41,47.9],[64.24,49.81],[64.19,46.54],[31.48,44.23]],[[31.48,44.23],[64.19,46.54],[64.14,43.29],[31.55,40.58]],[[31.55,40.58],[64.14,43.29],[64.1,40.06],[31.62,36.97]],[[31.62,36.97],[64.1,40.06],[64.05,36.85],[31.69,33.38]],[[31.69,33.38],[64.05,36.85],[64.0,33.67],[31.75,29.81]],[[31.75,29.81],[64.0,33.67],[63.96,30.5],[31.82,26.27]],[[31.82,26.27],[63.96,30.5],[63.91,27.36],[31.88,22.76]],[[31.88,22.76],[63.91,27.36],[63.87,24.24],[31.95,19.27]],[[31.95,19.27],[63.87,24.24],[63.82,21.13],[32.02,15.81]]];</script><script src="script.js"></script>
+</body></html>

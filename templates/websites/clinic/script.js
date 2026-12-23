@@ -1,0 +1,27 @@
+/* Edit these lists to change the site. */
+const TREAT=[['Check-up and cleaning',900,40],['Tooth pain, not sure why',500,30],['Filling',1400,45],['Whitening',7500,60],['Braces consultation',700,30],['Implant consultation',800,30]];
+const TILES=[['braces','#a9d3ff','','Braces','Metal, ceramic or clear. From ₹38,000 for the full course, paid monthly.'],['whiten','#ffe08a','','Whitening','One 60 minute visit. We take a shade photo before and after.'],['implant','#1f4fd8','#fff','Implants','A titanium root and a crown matched to your teeth. From ₹32,000.']];
+const PRICES=[['Check-up, X-ray and cleaning',900],['Filling, one tooth',1400],['Root canal, front tooth',4500],['Root canal, back tooth',6500],['Ceramic crown',9000],['Wisdom tooth removal',5500],['Child check-up, under 12',400],['Night guard',3800]];
+const STEPS=[['5 min','You tell us what hurts','Fill the form on your phone while you wait, in English, Kannada or Hindi.'],['15 min','We look and take an X-ray','You see the picture on the screen at the same time as the dentist.'],['10 min','You get a written plan','Each step, how long it takes and its price. Keep it and compare.'],['10 min','Cleaning, if you want it','Or go home and decide later. The plan stays valid for 60 days.']];
+const DOCS=[['Dr. Asha Menon','Fillings, root canals and nervous patients','Monday to Friday','#ffb59c','#5b2b1d','#1f4fd8','bun'],['Dr. Imran Sheikh','Braces and clear aligners','Tuesday, Thursday, Saturday','#ffe08a','#22150f','#0f2470','short'],['Dr. Leela Rao','Children, and gum care','Wednesday to Saturday','#a9d3ff','#3a3f55','#c2452d','bob']];
+const FAQ=[['Does a check-up hurt?','No. We only look, take an X-ray and clean. If something is tender, raise your hand and we stop.'],['Can I pay in parts?','Yes, for any plan above ₹10,000. You pay a third to start and the rest over the visits.'],['What if I need to cancel?','Call or message us up to four hours before. There is no charge.'],['Do you see children?','From age two. Dr. Rao keeps Wednesday and Friday afternoons free for them.']];
+const HOURS=[['Monday','9 am to 8 pm'],['Tuesday','9 am to 8 pm'],['Wednesday','9 am to 8 pm'],['Thursday','9 am to 8 pm'],['Friday','9 am to 8 pm'],['Saturday','9 am to 6 pm'],['Sunday','Closed']];
+const face=(bg,hair,coat,cut)=>`<svg viewBox="0 0 240 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="240" height="180" fill="${bg}"/>${cut=='bun'?`<circle cx="120" cy="24" r="17" fill="${hair}"/>`:''}${cut=='bob'?`<path d="M78 130V72a42 42 0 0 1 84 0v58z" fill="${hair}"/>`:''}<path d="M52 180c0-34 28-50 68-50s68 16 68 50z" fill="#fff"/><path d="M104 130l16 26 16-26-6-8h-20z" fill="${coat}"/><path d="M108 108h24v22a12 12 0 0 1-24 0z" fill="#a8693f"/><ellipse cx="120" cy="84" rx="30" ry="35" fill="#c07e52"/><path d="M88 82c-2-34 14-46 32-46s34 12 32 46c-6-16-12-24-20-26-14 6-30 4-36 2-4 6-6 14-8 24z" fill="${hair}"/><path d="M109 99q11 9 22 0" stroke="#5e2f18" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="109" cy="84" r="3" fill="#2a1409"/><circle cx="131" cy="84" r="3" fill="#2a1409"/></svg>`;
+$('#need').innerHTML=TREAT.map(([n,p],i)=>`<option value="${i}">${n}, ${rupee(p)}</option>`).join('');
+$('#tiles').innerHTML=TILES.map(([f,c,t,h,p])=>`<figure style="--c:${c};${t?'--t:'+t:''}"><img src="img/${f}.webp" width="800" height="700" loading="lazy" alt="Model of ${h.toLowerCase()} on teeth"><figcaption><h3>${h}</h3><p>${p}</p></figcaption></figure>`).join('');
+$('#prices').innerHTML=PRICES.map(([n,p])=>`<li><span>${n}</span><b>${rupee(p)}</b></li>`).join('');
+$('#steps').innerHTML=STEPS.map(([t,h,p])=>`<li><b>${t}</b><div><h3>${h}</h3><p>${p}</p></div></li>`).join('');
+$('#docs').innerHTML=DOCS.map(d=>`<article>${face(...d.slice(3))}<h3>${d[0]}</h3><p>${d[1]}</p><p>${d[2]}</p></article>`).join('');
+$('#faq').innerHTML=FAQ.map(([q,a])=>`<details name="faq"><summary>${q}</summary><p>${a}</p></details>`).join('');
+const today=(new Date().getDay()+6)%7;$('#hours').innerHTML=HOURS.map(([d,h],i)=>`<dt class="${i==today?'now':''}">${d}${i==today?', today':''}</dt><dd class="${i==today?'now':''}">${h}</dd>`).join('');
+/* booking: next six open days; taken slots are a fixed pattern here, load yours from the server */
+const days=[];for(let i=1;days.length<6;i++){const d=new Date();d.setDate(d.getDate()+i);if(d.getDay())days.push(d)}
+const SLOTS=['9:00','9:45','10:30','11:15','12:00','2:30','3:15','4:00','5:30','6:15'];let day=0,time=null;
+const taken=(d,i)=>(days[d].getDate()*7+i*5)%4==0;
+function drawTimes(){$('#times').innerHTML=SLOTS.map((s,i)=>`<button type="button" ${taken(day,i)?'disabled aria-label="'+s+', taken"':''} aria-pressed="${s==time}">${s}</button>`).join('')}
+function sum(){const[n,,m]=TREAT[$('#need').value];$('#sum').textContent=`${days[day].toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})}, ${time}. About ${m} minutes.`}
+const first=()=>time=SLOTS.find((s,i)=>!taken(day,i)&&i>1);
+$('#days').innerHTML=days.map((d,i)=>`<button type="button" aria-pressed="${!i}" data-i="${i}">${d.toLocaleDateString('en-IN',{weekday:'short'})}<small>${d.getDate()} ${d.toLocaleDateString('en-IN',{month:'short'})}</small></button>`).join('');
+first();drawTimes();sum();
+pick($('#days'),b=>{day=+b.dataset.i;first();drawTimes();sum()});pick($('#times'),b=>{time=b.textContent;sum()});$('#need').addEventListener('change',sum);
+$('#book').addEventListener('submit',e=>{e.preventDefault();toast('Booked for '+$('#sum').textContent.split('. ')[0]+'.')});

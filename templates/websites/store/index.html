@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ottu Homeware</title>
+<meta name="description" content="Bright handmade ceramics for the table, the shelf and the windowsill.">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+  <a class="logo" href="#main">Ottu</a>
+  <nav class="links" id="nav" aria-label="Main"><a href="#shop">Shop</a><a href="#made">How it is made</a><a href="#ship">Delivery</a></nav>
+  <div class="right"><button class="bag" data-open="cart">Bag <span id="count">0</span></button><button class="burger" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button></div>
+</div></header>
+<main id="main">
+<section class="hero"><img src="img/store_hero.webp" width="1800" height="1080" fetchpriority="high" alt="Blue vase, plant in a yellow pot, green lamp, bowl, mug and plates arranged on orange steps">
+  <div class="wrap"><h1>Loud pots for quiet rooms</h1><p>Thrown, glazed and fired in small batches. Six shapes, no seasons.</p><a class="btn" href="#shop">Shop all six</a></div></section>
+<section id="shop" class="wrap shop"><div class="head"><h2>Everything we make</h2>
+  <div class="tools"><div id="cats" class="cats" role="group" aria-label="Filter by room"></div><label class="sort"><span class="vh">Sort by</span><select id="sort"><option value="0">Newest first</option><option value="1">Price, low to high</option><option value="2">Price, high to low</option></select></label></div></div>
+  <div class="grid" id="grid"></div></section>
+<section id="made" class="made"><div class="wrap two"><h2>Nine days from clay to your shelf</h2><ol id="days"></ol></div></section>
+<section id="ship" class="ship"><div class="wrap three"><div><h3>Delivery</h3><p>Two to five days across India. Free above ₹2,500, otherwise ₹120.</p></div><div><h3>If it breaks</h3><p>Send a photo within a week. We post a new one, and you keep the pieces.</p></div><div><h3>Returns</h3><p>Fourteen days, unused. We pay for the pickup.</p></div></div></section>
+<section class="news"><div class="wrap two"><h2>Seconds sale, twice a year</h2><form data-done="You are on the list."><div><label for="em">Email address</label><input id="em" type="email" autocomplete="email" required data-msg="enter an email like you@example.com."></div><button class="btn">Tell me when</button></form></div></section>
+</main>
+<footer><div class="wrap foot"><b>Ottu</b><span>Sample website by Idharyn Labs. The shop, products and prices are made up.</span></div></footer>
+<dialog id="item" closedby="any" aria-labelledby="it"><div id="itemBody"></div></dialog>
+<dialog id="cart" class="drawer" closedby="any" aria-labelledby="ct"><div class="dh"><h2 id="ct">Your bag</h2><button data-close class="x" aria-label="Close bag">Close</button></div><div id="lines"></div><div class="tot" id="tot"></div></dialog>
+<script src="kit.js"></script><script src="script.js"></script>
+</body></html>

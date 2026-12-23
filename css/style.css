@@ -562,16 +562,31 @@ a.v { transition: color .3s; } a.v:hover { color: var(--accent); }
 .view-switch { display: inline-flex; align-items: center; align-self: flex-start; gap: 4px; font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; z-index: 6; }
 .view-switch a { padding: 10px 8px; color: var(--muted); transition: color .3s; }
 .view-switch a:hover, .view-switch a[aria-current] { color: var(--ink); }
-.vs-track { position: relative; width: 52px; height: 28px; border-radius: 99px; border: 1px solid var(--accent); background: rgba(143,211,196,.12); flex: none; }
-.vs-track i { position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); transition: transform .32s var(--ease); }
-.view-switch.freelance .vs-track i { transform: translateX(24px); }
+.vs-track { position: relative; width: 52px; height: 28px; border-radius: 99px; border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); flex: none; cursor: pointer; }
+.vs-track i { position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); transition: transform .26s var(--ease); view-transition-name: vs-knob; }
+.view-switch { --on: translateX(24px); }
+.view-switch.freelance .vs-track i, .view-switch.career.flip .vs-track i { transform: var(--on); }
+.view-switch.freelance.flip .vs-track i { transform: none; }
 .only-menu { display: none; }
 @media (max-width: 960px) { .only-menu { display: block; } }
 @media (max-width: 1339px) { .hero > .view-switch { margin: 0 auto 18px; max-width: var(--maxw); } }
+@media (min-width: 901px) and (max-width: 1339px) { .hero:has(> .view-switch) { grid-template-rows: auto minmax(0, 1fr) auto; } }
 @media (min-width: 1340px) {
-  .hero > .view-switch, .f-hero > .view-switch { position: absolute; right: max(4px, calc((100vw - 1240px) / 2 - 92px)); top: calc(50% - 232px); flex-direction: column; align-self: auto; width: 86px; gap: 2px; }
+  .hero > .view-switch { position: absolute; right: max(4px, calc((100vw - 1240px) / 2 - 92px)); top: calc(50% - 232px); flex-direction: column; align-self: auto; width: 86px; gap: 2px; --on: translateY(28px); }
   .vs-track { width: 34px; height: 62px; }
   .vs-track i { width: 26px; height: 26px; }
-  .view-switch.freelance .vs-track i { transform: translateY(28px); }
 }
-@media (prefers-reduced-motion: reduce) { .vs-track i { transition: none; } }
+
+/* The two pages cross over like one: the portrait and logo hold still while the light changes around them. */
+@view-transition { navigation: auto; }
+.hero-visual { view-transition-name: portrait; }
+.nav .logo { view-transition-name: logo; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-group(*) { animation-duration: .6s; animation-timing-function: var(--ease); }
+.vt-to-freelance::view-transition-new(root) { z-index: 2; }
+.vt-to-career::view-transition-old(root) { z-index: 2; }
+.via-switch .intro { display: none; }
+.via-switch .hero [data-reveal] { opacity: 1; transform: none; transition: none; }
+.via-switch .hero h1 .line > span { transform: none; transition: none; }
+.via-switch .worked { opacity: 1; animation: none; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } .vs-track i { transition: none; } }

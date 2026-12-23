@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nila Dental</title>
+<meta name="description" content="Dentist in Indiranagar, Bengaluru. Pick a treatment and a time and book online.">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+  <a class="logo" href="#main"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 3c3 0 5 2 8 2s5-2 8-2c4 0 6 4 5 9-1 4-2 6-3 10-.700 4-2 7-4 7-3 0-2-9-6-9s-3 9-6 9c-2 0-3.300-3-4-7C5 18 4 16 3 12 2 7 4 3 8 3z"/></svg>Nila Dental</a>
+  <nav class="links" id="nav" aria-label="Main"><a href="#treatments">Treatments</a><a href="#visit">First visit</a><a href="#team">Dentists</a><a href="#find">Find us</a><a class="call" href="tel:+918055501420">080 5550 1420</a></nav>
+  <button class="burger" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+</div></header>
+<main id="main">
+<section class="hero">
+  <div class="say">
+    <h1>A dentist who shows you the price first</h1>
+    <p>Choose what you need and when. We hold the chair for you, and nothing is charged until you have seen the plan.</p>
+    <form class="book" id="book" aria-label="Book a visit">
+      <label for="need">What do you need?</label>
+      <select id="need"></select>
+      <span class="lab" id="dl">Which day?</span><div class="days" id="days" role="group" aria-labelledby="dl"></div>
+      <span class="lab" id="tl">What time?</span><div class="times" id="times" role="group" aria-labelledby="tl"></div>
+      <div class="go"><p id="sum" aria-live="polite"></p><button class="btn">Book this visit</button></div>
+    </form>
+  </div>
+  <img class="pic" src="img/tooth.webp" width="1300" height="1300" fetchpriority="high" alt="A large glossy model tooth on a round stand with a blue toothbrush leaning beside it">
+</section>
+<section id="treatments" class="treat"><div class="wrap">
+  <h2>Treatments and what they cost</h2>
+  <div class="tiles" id="tiles"></div>
+  <ul class="prices" id="prices"></ul>
+</div></section>
+<section id="visit" class="visit"><div class="wrap two">
+  <h2>Your first visit takes about 40 minutes</h2>
+  <ol id="steps"></ol>
+</div></section>
+<section id="team" class="team"><div class="wrap">
+  <h2>Three dentists, one set of notes</h2>
+  <div class="docs" id="docs"></div>
+</div></section>
+<section class="faq"><div class="wrap two">
+  <h2>Questions people ask before booking</h2>
+  <div id="faq"></div>
+</div></section>
+<section id="find" class="find"><div class="wrap two">
+  <div><h2>12th Main, Indiranagar</h2><p>Second floor, above the stationery shop. There is a lift, and parking for six cars behind the building.</p>
+  <p class="big"><a href="tel:+918055501420">080 5550 1420</a></p></div>
+  <dl id="hours"></dl>
+</div></section>
+</main>
+<footer><div class="wrap foot"><span>Nila Dental</span><span>Sample website by Idharyn Labs. The clinic, people and prices are made up.</span></div></footer>
+<script src="kit.js"></script><script src="script.js"></script>
+</body></html>

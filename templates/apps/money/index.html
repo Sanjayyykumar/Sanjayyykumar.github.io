@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Khata</title><meta name="description" content="A personal money app. See where the month went, add spending in three taps, keep budgets and settle up with friends."><link rel="stylesheet" href="shell.css"><link rel="stylesheet" href="style.css"></head>
+<body><main class="stage"><div class="about"><h1>Khata</h1><p>A personal money app. See where the month went, add spending in three taps, keep budgets and settle up with friends.</p><small>App template by Idharyn Labs. Names, prices and people are made up. Press anything: the main flows work.</small></div>
+<div class="phone"><div class="app">
+<section class="screen" data-s="home" data-t="This month" style="--sbg:#c9b8ff"><p class="mo" id="mo"></p><h2 class="left"><span id="left"></span></h2><p id="leftn"></p><div class="tree" id="tree"></div><div class="hd"><h3>Latest</h3><button data-go="all">See all</button></div><ul class="tx" id="latest"></ul></section>
+<section class="screen bare" data-s="add" data-t="Add spending" data-sb="#fff" style="--sbg:#ff6a1f"><div id="add"></div></section>
+<section class="screen" data-s="all" data-t="All spending"><div class="top"><h2 class="xl">Spending</h2></div><label class="vh" for="q">Search</label><input id="q" type="search" placeholder="Search a place or a kind"><div id="all"></div></section>
+<section class="screen" data-s="budget" data-t="Budgets"><div class="top"><h2 class="xl">Budgets</h2></div><ul id="bud"></ul></section>
+<section class="screen" data-s="split" data-t="Split with friends" style="--sbg:#1a1333;color:#fff" data-sb="#fff"><div class="top"><h2 class="xl">Goa trip</h2></div><div id="split"></div></section>
+<nav class="tabs" aria-label="App"><button data-go="home" data-i="home">Month</button><button data-go="budget" data-i="bars">Budgets</button><button data-go="add" data-i="plus" class="plus">Add</button><button data-go="all" data-i="list">Spending</button><button data-go="split" data-i="people">Split</button></nav>
+</div></div><nav class="map" aria-label="Screens"></nav></main>
+<script src="shell.js"></script><script src="script.js"></script></body></html>

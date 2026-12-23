@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Banyan Grove School</title>
+<meta name="description" content="A day school in Mysuru for ages 3 to 16. See a normal day, work out the fees and plan a visit.">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar"><a class="logo" href="#main">Banyan Grove</a>
+<nav class="links" id="nav" aria-label="Main"><a href="#day">A normal day</a><a href="#fees">Fees</a><a href="#join">How to join</a><a href="#news">Dates</a><a class="in" href="#come">Visit us</a></nav><button class="burger" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button></div></header>
+<main id="main">
+<section class="hero"><div class="wrap"><h1>School under a very old tree</h1><p>Ages 3 to 16, in Mysuru. Twenty children to a class, and a break outside every ninety minutes.</p><a class="btn" href="#come">Come and see it</a></div><img src="img/school.webp" width="1700" height="1300" fetchpriority="high" alt="Model of a yellow school with a red roof beside a banyan tree with a swing, a globe on books and giant pencils"></section>
+<section id="day" class="day"><div class="wrap"><div class="dh"><h2>A normal Tuesday</h2><div class="ages" id="ages" role="group" aria-label="Choose an age group"></div></div><ol id="line" aria-live="polite"></ol></div></section>
+<section id="fees" class="fees"><div class="wrap two"><div><h2>Work out the fees</h2><p>One figure, with nothing added in March. Books and two sets of uniform are included.</p><p class="sum"><span id="total"></span> a year</p><p id="term"></p></div>
+<form id="calc"><label for="cl">Class</label><select id="cl"></select><fieldset><legend>Travel</legend><div class="opt" id="bus" role="group"></div></fieldset><fieldset><legend>Lunch</legend><div class="opt" id="lun" role="group"></div></fieldset><label class="ck"><input type="checkbox" id="sib"> A brother or sister already studies here</label></form></div></section>
+<section id="join" class="join"><div class="wrap"><h2>Joining takes three weeks</h2><ol id="steps"></ol></div></section>
+<section id="news" class="news"><div class="wrap two"><h2>Dates to keep</h2><ul id="dates"></ul></div></section>
+<section id="come" class="come"><div class="wrap two"><div><h2>Bring your child. Stay for lunch.</h2><p>Visits run on Saturdays from 9.30. Children join a class while you talk to the teachers.</p></div><form data-done="Visit booked. We have sent the details to your phone."><div><label for="pn">Your name</label><input id="pn" required autocomplete="name" data-msg="tell us your name."></div><div><label for="ph">Mobile number</label><input id="ph" type="tel" required autocomplete="tel" pattern="[0-9+ ]{10,15}" data-msg="enter a 10 digit number."></div><div><label for="ag">Child's age</label><select id="ag"></select></div><div><label for="sat">Which Saturday?</label><select id="sat"></select></div><button class="btn">Book the visit</button></form></div></section>
+</main>
+<footer><div class="wrap foot"><b>Banyan Grove</b><span>Sample website by Idharyn Labs. The school, dates and fees are made up.</span></div></footer>
+<script src="kit.js"></script><script src="script.js"></script></body></html>

@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Repwell</title><meta name="description" content="A strength training app for gyms and coaches. Today's session, a set logger with a rest timer, and progress you can read."><link rel="stylesheet" href="shell.css"><link rel="stylesheet" href="style.css"></head>
+<body><main class="stage"><div class="about"><h1>Repwell</h1><p>A strength training app for gyms and coaches. Today's session, a set logger with a rest timer, and progress you can read.</p><small>App template by Idharyn Labs. Names, prices and people are made up. Press anything: the main flows work.</small></div>
+<div class="phone"><div class="app">
+<section class="screen" data-s="today" data-t="Today" style="--sbg:#d9ff3d"><div class="lead"><h2>Push day</h2><p>5 lifts, about 48 minutes</p></div><img class="big" src="img/gym.webp" width="1300" height="1100" alt="Black kettlebell and a dumbbell with red plates"><button class="cta" data-go="set"><span>Start session</span><span id="plan0"></span></button><ul class="lifts" id="lifts"></ul></section>
+<section class="screen bare" data-s="set" data-t="Log a set" data-sb="#fff" style="--sbg:#17181c;color:#fff"><div id="set"></div></section>
+<section class="screen bare" data-s="done" data-t="Session done" style="--sbg:#ff4b2b;color:#17181c"><div id="done"></div></section>
+<section class="screen" data-s="progress" data-t="Progress"><div class="top"><h2 class="xl">Progress</h2></div><div class="seg" id="lf" role="group" aria-label="Lift"></div><div id="prog"></div></section>
+<section class="screen" data-s="lib" data-t="Exercises"><div class="top"><h2 class="xl">Exercises</h2></div><label class="vh" for="q">Search exercises</label><input id="q" type="search" placeholder="Search by name or muscle"><ul class="lib" id="lib"></ul></section>
+<nav class="tabs" aria-label="App"><button data-go="today" data-i="bolt">Today</button><button data-go="progress" data-i="bars">Progress</button><button data-go="lib" data-i="list">Exercises</button></nav>
+</div></div><nav class="map" aria-label="Screens"></nav></main>
+<script src="shell.js"></script><script src="script.js"></script></body></html>

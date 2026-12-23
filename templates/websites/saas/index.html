@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tallyroom</title>
+<meta name="description" content="Stock counts that keep themselves right, for shops with one counter or forty.">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar"><a class="logo" href="#main">Tallyroom</a>
+<nav class="links" id="nav" aria-label="Main"><a href="#does">What it does</a><a href="#price">Pricing</a><a href="#ask">Questions</a><a class="in" href="#start">Start free</a></nav><button class="burger" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button></div></header>
+<main id="main">
+<section class="hero"><div class="wrap"><div class="say"><h1>Know what is on the shelf without counting it</h1><div><p>Tallyroom takes stock down as you sell and tells you what to reorder before it runs out.</p><a class="btn" href="#start">Start free for 30 days</a></div></div>
+<div class="app" role="group" aria-label="Working demo of the stock screen">
+  <div class="ah"><b>Rasi Stores, main counter</b><span>Try it: press Sell and watch the count, the chart and the reorder list.</span></div>
+  <div class="ab"><div class="rows" id="rows"></div><div class="side"><div class="kpi"><span>Sold today</span><b id="tot"></b><svg id="chart" viewBox="0 0 300 110" role="img" aria-label="Sales by hour"></svg></div><div class="re"><span>Reorder now</span><ul id="re" aria-live="polite"></ul></div></div></div>
+</div></div></section>
+<section id="does" class="does"><div class="wrap">
+  <h2>Three jobs it takes off your hands</h2>
+  <article><div><h3>Counting</h3><p>Scan a box once when it arrives. After that every bill, return and breakage changes the number for you, even when the internet is down.</p></div><div class="fig scan" aria-hidden="true"><svg viewBox="0 0 420 220"><rect width="420" height="220" fill="#ffd6e0"/><rect x="70" y="60" width="190" height="130" fill="#d79a5e"/><path d="M70 60l40-32h190l-40 32z" fill="#eab77f"/><path d="M260 60l40-32v128l-40 34z" fill="#b57a42"/><rect x="150" y="60" width="30" height="130" fill="#f3d3a8"/><g fill="#0b0f0d"><path d="M92 128h4v38h-4zM100 128h2v38h-2zM106 128h6v38h-6zM116 128h2v38h-2zM122 128h4v38h-4zM130 128h8v38h-8z"/></g><path d="M60 146h210" stroke="#ff2d55" stroke-width="4"/><rect x="290" y="70" width="86" height="130" rx="12" fill="#0b0f0d"/><rect x="297" y="80" width="72" height="106" rx="4" fill="#00a86b"/><text x="333" y="128" text-anchor="middle" font-family="Schibsted" font-weight="800" font-size="34" fill="#fff">+24</text><text x="333" y="152" text-anchor="middle" font-family="Schibsted" font-size="13" fill="#fff">Filter coffee</text></svg></div></article>
+  <article><div><h3>Reordering</h3><p>It learns how fast each item moves, adds the days your supplier takes, and writes the order. You read it and press send.</p></div><div class="fig" aria-hidden="true"><svg viewBox="0 0 420 220"><rect width="420" height="220" fill="#0b0f0d"/><path d="M30 40L250 150" stroke="#fff" stroke-width="5"/><path d="M250 150L350 194" stroke="#fff" stroke-width="3" stroke-dasharray="4 8"/><path d="M30 194h360" stroke="#5b6b63" stroke-width="2"/><path d="M30 150h360" stroke="#ff7d9c" stroke-width="2"/><circle cx="250" cy="150" r="10" fill="#00d487"/><text x="236" y="118" fill="#00d487" font-family="Schibsted" font-weight="800" font-size="19">Order on Tuesday</text><text x="34" y="142" fill="#ff9db4" font-family="Schibsted" font-size="14">3 days of stock left</text><text x="34" y="30" fill="#fff" font-family="Schibsted" font-size="14">Filter coffee, 500 g</text></svg></div></article>
+  <article><div><h3>Checking</h3><p>Ten items a day, picked by risk, counted by whoever is free. A full stocktake never closes the shop again.</p></div><div class="fig" aria-hidden="true"><svg viewBox="0 0 420 220"><rect width="420" height="220" fill="#00a86b"/><g font-family="Schibsted" font-size="17" font-weight="600"><rect x="40" y="26" width="340" height="50" fill="#fff"/><text x="60" y="57" fill="#0b0f0d">Sunflower oil, 1 l</text><text x="360" y="57" text-anchor="end" fill="#00784c">18 of 18</text><rect x="40" y="84" width="340" height="50" fill="#fff"/><text x="60" y="115" fill="#0b0f0d">Toor dal, 1 kg</text><text x="360" y="115" text-anchor="end" fill="#c1123f">26 of 27</text><rect x="40" y="142" width="340" height="50" fill="#06603f"/><text x="60" y="173" fill="#fff">Next: Tea, 250 g</text></g></svg></div></article>
+</div></section>
+<section id="price" class="price"><div class="wrap"><div class="ph"><h2>Priced per counter</h2><div class="bill" id="bill" role="group" aria-label="Billing"><button aria-pressed="true">Pay monthly</button><button aria-pressed="false">Pay yearly, two months free</button></div></div><div class="plans" id="plans"></div></div></section>
+<section id="ask" class="ask"><div class="wrap two"><h2>Before you switch</h2><div id="faq"></div></div></section>
+<section id="start" class="start"><div class="wrap two"><h2>Bring your item list, start selling today</h2><form data-done="Account request sent. Check your email."><div><label for="em">Work email</label><input id="em" type="email" required autocomplete="email" data-msg="enter an email like you@shop.in."></div><div><label for="ct">How many counters?</label><select id="ct"><option>1</option><option>2 to 5</option><option>6 to 20</option><option>More than 20</option></select></div><button class="btn">Start free for 30 days</button><p>No card needed.</p></form></div></section>
+</main>
+<footer><div class="wrap foot"><b>Tallyroom</b><span>Sample website by Idharyn Labs. The product, shops and prices are made up.</span></div></footer>
+<script src="kit.js"></script><script src="script.js"></script></body></html>

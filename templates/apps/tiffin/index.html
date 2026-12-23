@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dabba Club</title><meta name="description" content="A meal subscription app for home kitchens and tiffin services. Plan the week, skip a day, follow the delivery."><link rel="stylesheet" href="shell.css"><link rel="stylesheet" href="style.css"></head>
+<body><main class="stage"><div class="about"><h1>Dabba Club</h1><p>A meal subscription app for home kitchens and tiffin services. Plan the week, skip a day, follow the delivery.</p><small>App template by Idharyn Labs. Names, prices and people are made up. Press anything: the main flows work.</small></div>
+<div class="phone"><div class="app">
+<section class="screen" data-s="home" data-t="Today"><div class="hi"><div><p id="hd"></p><h2>Lunch leaves at 12.10</h2></div><button class="av" data-go="me" aria-label="Your account">PK</button></div>
+<button class="hero" data-go="track"><img src="img/food_dabba.webp" alt="Steel tiffin with paneer, dal and lemon rice" width="1300" height="1100"><span><b>Paneer, dal, lemon rice</b><em>Follow it</em></span></button>
+<div class="hd"><h3>This week</h3><button data-go="plan">Change plan</button></div><div class="wk" id="wk"></div><div class="hd"><h3>Add to tomorrow</h3></div><div class="adds" id="adds"></div></section>
+<section class="screen bare" data-s="dish" data-t="Dish"><div id="dish"></div></section>
+<section class="screen" data-s="plan" data-t="Build a plan"><div class="top"><h2 class="xl">Build your week</h2></div><div id="planb"></div></section>
+<section class="screen" data-s="track" data-t="Delivery"><div class="top"><h2 class="xl">On its way</h2></div><div class="mapv" id="mapv"></div><ol class="stg" id="stg"></ol></section>
+<section class="screen" data-s="me" data-t="Account"><div class="top"><h2 class="xl">Priya K.</h2></div><div id="me"></div></section>
+<nav class="tabs" aria-label="App"><button data-go="home" data-i="home">Today</button><button data-go="plan" data-i="cal">Plan</button><button data-go="track" data-i="pin">Delivery</button><button data-go="me" data-i="user">Account</button></nav>
+</div></div><nav class="map" aria-label="Screens"></nav></main>
+<script src="shell.js"></script><script src="script.js"></script></body></html>
