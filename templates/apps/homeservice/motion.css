@@ -1,0 +1,5 @@
+.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+::view-transition-group(tool){animation-duration:.52s;animation-timing-function:cubic-bezier(.3,.8,.3,1)}::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}::view-transition-old(tool),::view-transition-new(tool){height:100%;width:100%;object-fit:cover}
+.mo .screen.on .svc button{animation:deal .42s calc(var(--n,0)*55ms) cubic-bezier(.3,1.3,.5,1) backwards}@keyframes deal{from{translate:0 34px;scale:.9;opacity:0}}.svc button:nth-child(2){--n:1}.svc button:nth-child(3){--n:2}.svc button:nth-child(4){--n:3}.svc button:nth-child(5){--n:4}.svc button:nth-child(6){--n:5}
+.svc button{transition:scale .18s}.svc button:active,.cta:active,.acts button:active,.ts button:active,.ds button:active{scale:.96}.mo .svc button:hover img{animation:wig .5s}@keyframes wig{25%{rotate:-5deg}75%{rotate:4deg}}
+.ring{transform-box:fill-box;transform-origin:center;animation:ring 1.8s ease-out infinite}@keyframes ring{to{transform:scale(2.6);opacity:0}}.there .ring{animation-duration:.6s;stroke:#ff6a3d}

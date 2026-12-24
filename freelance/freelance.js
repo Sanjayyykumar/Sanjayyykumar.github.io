@@ -24,8 +24,22 @@
   // Sample picker. Without JavaScript all ten are simply listed.
   var stage = $('.t-stage');
   stage.classList.add('one');
-  var show = function (id) { all('.t-panel').forEach(function (p) { p.classList.toggle('on', p.id === 't-' + id); }); };
-  all('[name=biz]').forEach(function (r) { r.addEventListener('change', function () { show(r.value); }); if (r.checked) show(r.value); });
+  // Each panel plays a short clip of the sample working; the colour spreads from the button that was pressed.
+  all('.t-panel').forEach(function (p) {
+    var id = p.id.slice(2), shots = p.querySelectorAll('.t-shot img');
+    Reel.add(shots.length > 1 ? shots[1] : shots[0], '../templates/clips/' + id + '.mp4');
+  });
+  Reel.button($('.t-pause'));
+  var show = function (id, from) {
+    if (from) {
+      var a = from.getBoundingClientRect(), b = stage.getBoundingClientRect();
+      stage.style.setProperty('--x', (a.left + a.width / 2 - b.left) + 'px');
+      stage.classList.add('flood');
+    }
+    all('.t-panel').forEach(function (p) { p.classList.toggle('was', p.classList.contains('on')); p.classList.toggle('on', p.id === 't-' + id); });
+    Reel.refresh(true);
+  };
+  all('[name=biz]').forEach(function (r) { r.addEventListener('change', function () { show(r.value, r.parentNode); }); if (r.checked) show(r.value); });
 
   var form = $('#brief');
   all('[data-ask]').forEach(function (a) {
