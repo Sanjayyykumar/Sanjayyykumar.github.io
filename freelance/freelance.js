@@ -25,7 +25,7 @@
   var stage = $('.t-stage');
   stage.classList.add('one');
   // Each panel plays a short clip of the sample working; the colour spreads from the button that was pressed.
-  all('.t-panel:not([data-still])').forEach(function (p) {
+  all('.t-panel').forEach(function (p) {
     var id = p.id.slice(2), shots = p.querySelectorAll('.t-shot img');
     Reel.add(shots.length > 1 ? shots[1] : shots[0], '../templates/clips/' + id + '.mp4');
   });
