@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Kattada: home builder website demo</title>
+<meta name="description" content="Scroll to watch a house go up in 14 real stages, then work out its cost and schedule. A demo website for a building company, by Idharyn Labs.">
+<meta name="claude:search" content="A demo website for a home building company. Scrolling builds a detailed 3D two-floor house from bare ground through 14 real stages: excavation, footings, plinth, pillars, slab moulds and casting, brickwork, wiring, plaster, false ceiling, paint and handover, with a live day count and cost. Glass panels sit on brick, cement and gravel textures, in three switchable colour themes. It also has package prices per square foot, a cost and schedule estimator, item rates, a brick calculator, FAQ and an enquiry form.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap">
+<style>
+:root{--d:#35130c;--dr:44,16,10;--b:#a8432a;--a:#ffb892;--l:#e9e0d6;--g:#d9cec2;--ink:#2a120c;--al:#a33a1d;--sun:var(--a);--deep:var(--d)}
+:root[data-c=blue]{--d:#10204f;--dr:13,27,68;--b:#2b4c9e;--a:#ffcf5c;--l:#dfe5ef;--g:#cdd5e2;--ink:#0e1b40;--al:#1c49b8}
+:root[data-c=graph]{--d:#191a1d;--dr:22,23,26;--b:#54565c;--a:#ff8a3d;--l:#e3e0db;--g:#cfccc6;--ink:#17181b;--al:#b1430a}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--d);color:var(--ink);color-scheme:light;font:400 17px/1.55 Manrope,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.dsp{font-family:Manrope,"Segoe UI",Arial,sans-serif;font-weight:700;line-height:1.05;margin:0;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(35px,3.9vw,58px)}h2{font-size:clamp(35px,4.6vw,60px)}h3{font-size:23px;line-height:1.15;letter-spacing:-.025em}
+p{margin:0;max-width:62ch;text-wrap:pretty}a{color:inherit}button,input,textarea{font:inherit;color:inherit}
+.in{max-width:1240px;margin:auto;position:relative}
+.band{position:relative;padding:clamp(72px,9vw,136px) max(5vw,16px);isolation:isolate}
+.band::before{content:"";position:absolute;inset:0;z-index:-1;background-color:var(--c);background-image:linear-gradient(180deg,var(--c),transparent 460px),var(--t);background-size:auto,var(--ts,720px);background-blend-mode:normal,overlay}
+.cem{--t:url(textures/cement.webp)}.bri{--t:url(textures/brick.webp);--ts:640px}.gra{--t:url(textures/gravel.webp);--ts:600px}
+.lt{color:var(--ink)}.dk{color:#fff}
+.glass{position:relative;border-radius:22px;background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(255,255,255,.52));border:1px solid rgba(255,255,255,.85);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 22px 44px -22px rgba(var(--dr),.5);-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3)}
+.smoke{color:#fff;background:linear-gradient(135deg,rgba(var(--dr),.7),rgba(var(--dr),.84));border-color:rgba(255,255,255,.24);box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 26px 50px -22px rgba(0,0,0,.65)}
+.lt .smoke{background:linear-gradient(135deg,rgba(var(--dr),.88),rgba(var(--dr),.96))}.seg.t3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.seg.t3 span{padding:6px 4px}form .seg label{flex:0 1 auto}
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--x,50%) var(--y,0),rgba(255,255,255,.34),transparent 70%)}.smoke::after{background:radial-gradient(260px circle at var(--x,50%) var(--y,0),rgba(255,255,255,.13),transparent 70%)}
+@media(hover:hover){.glass:hover::after{opacity:1}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;background:var(--a);color:var(--ink);font-weight:700;font-size:17px;text-decoration:none;border:0;border-radius:99px;cursor:pointer;box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 10px 22px -10px rgba(0,0,0,.5);transition:transform .18s cubic-bezier(.2,.7,.2,1),filter .18s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}.btn:active{transform:scale(.97)}
+.btn.o{background:none;border:1.5px solid currentColor;box-shadow:none;color:inherit}
+:focus-visible{outline:3px solid var(--a);outline-offset:3px}.lt :focus-visible{outline-color:var(--al)}
+.seg{display:flex;flex-wrap:wrap;gap:8px;border:0;margin:0;padding:0}.seg legend{font-weight:600;padding:0;margin-bottom:10px}
+.seg label{position:relative;flex:1 1 auto;margin:0!important;cursor:pointer}.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:6px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.09);font-weight:600;font-size:16px;transition:background .2s,color .2s,transform .15s}.glass:not(.smoke) .seg span{border-color:rgba(var(--dr),.28);background:rgba(255,255,255,.55)}
+.seg input:checked+span{background:var(--a);color:var(--ink);border-color:transparent}.glass:not(.smoke) .seg input:checked+span{background:var(--d);color:#fff}.seg input:active+span{transform:scale(.97)}.seg input:focus-visible+span{outline:3px solid var(--a);outline-offset:2px}.glass:not(.smoke) .seg input:focus-visible+span{outline-color:var(--al)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin:0;display:block;cursor:pointer;--f:var(--a);--k:rgba(255,255,255,.25)}.lt input[type=range]{--f:var(--al);--k:rgba(var(--dr),.2)}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:linear-gradient(90deg,var(--f) var(--p,50%),var(--k) var(--p,50%))}input[type=range]::-moz-range-track{height:8px;border-radius:9px;background:linear-gradient(90deg,var(--f) var(--p,50%),var(--k) var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:#fff;border:7px solid var(--f);box-shadow:0 4px 12px rgba(0,0,0,.35);transition:transform .15s}input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:7px solid var(--f)}input[type=range]:active::-webkit-slider-thumb{transform:scale(1.18)}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.up{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 55%}}}@keyframes up{from{transform:translateY(46px)}}
+@media(max-width:760px){.band::before{background-size:auto,var(--tm,480px)}.glass{border-radius:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{position:fixed;z-index:9;inset:0 0 auto;display:flex;align-items:center;gap:24px;padding:10px max(5vw,18px);color:#fff;transition:background .3s}
+header.solid{background:rgba(var(--dr),.78);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 1px 0 rgba(255,255,255,.14)}
+header b{font:700 21px Manrope,Arial,sans-serif;letter-spacing:-.01em;margin-right:auto;display:flex;gap:10px;align-items:center}
+header a{text-decoration:none;font-weight:600;font-size:16px;min-height:44px;display:flex;align-items:center}
+header .btn{font-size:16px;min-height:44px;padding:0 18px}header a:not(.btn):hover{text-decoration:underline}
+
+#build{height:1750vh;position:relative;background:var(--deep);color:#fff}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#4f97d6}
+#stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(var(--dr),.95),rgba(var(--dr),.88) 32%,transparent 53%),linear-gradient(180deg,rgba(var(--dr),.8),transparent 90px)}
+.cap{position:absolute;z-index:2;left:max(5vw,18px);top:46%;width:min(32vw,460px);transform:translateY(calc(-50% + 24px));opacity:0;pointer-events:none;transition:opacity .3s,transform .45s cubic-bezier(.2,.7,.2,1)}
+.cap.on{opacity:1;transform:translateY(-50%);pointer-events:auto}
+.cap small{display:block;font-size:16px;font-weight:600;color:var(--sun);margin-bottom:10px}
+.cap p{margin-top:14px;max-width:44ch}
+.two{display:flex;gap:22px;align-items:center;margin-top:24px}.lnk{font-weight:700;min-height:44px;display:flex;align-items:center}
+.cap ol{list-style:none;margin:20px 0 0;padding:0}
+.cap li{position:relative;padding:8px 0 8px 32px;font-size:17px;color:#ffffffc4;transition:color .2s}
+.cap li::before{content:"";position:absolute;left:0;top:12px;width:20px;height:12px;border:2px solid #ffffff80;border-radius:1px}
+.cap li.done{color:#fff}.cap li.done::before{background:var(--a);border-color:var(--a);opacity:.75}
+.cap li.now{color:#fff;font-weight:700}.cap li.now::before{border-color:var(--sun);background:linear-gradient(90deg,var(--sun) 50%,transparent 50%)}
+#hud{position:absolute;z-index:2;left:max(5vw,18px);bottom:26px;width:min(34vw,470px);transition:opacity .3s}#hud.off{opacity:0}
+#hud dl{display:flex;gap:26px;margin:0}#hud dt{font-size:14px;color:#ffffffd0}#hud dd{margin:0;font-family:Manrope,Arial;font-weight:700;font-size:23px;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
+#hud>i{display:block;height:6px;margin-top:12px;background:#ffffff38}#hud i i{display:block;height:6px;background:var(--a);width:0}
+@media(max-width:760px){header{gap:14px}header .opt{display:none}
+#stage::after{background:linear-gradient(0deg,rgba(var(--dr),.97) 40%,rgba(var(--dr),.75) 48%,transparent 57%),linear-gradient(180deg,rgba(var(--dr),.75),transparent 80px)}
+.cap{top:auto;bottom:104px;width:auto;right:18px;transform:translateY(18px)}.cap.on{transform:none}.cap small{font-size:15px;margin-bottom:6px}.cap h2{font-size:27px}.cap p{margin-top:8px;font-size:16px;line-height:1.4}.cap ol{margin-top:8px}.cap li{padding:4px 0 4px 30px;font-size:16px}.cap li::before{top:9px}.two{margin-top:16px}.cap:first-child{bottom:36px}
+#hud{width:auto;right:18px;bottom:18px}#hud dl{justify-content:space-between;gap:12px}#hud dd{font-size:19px}#hud>i{margin-top:8px}}
+.still #build{height:auto}.still #stage{position:relative;height:auto;padding:min(74vh,620px) max(5vw,18px) 48px;background:var(--deep)!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px}.still #stage canvas{height:min(74vh,620px)!important;bottom:auto}
+.still #stage::after,.still #hud{display:none}.still .cap{position:static;opacity:1;transform:none;width:auto;pointer-events:auto}.still .cap li{color:#fff}
+
+#th{position:relative}#th summary{list-style:none;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;border-radius:50%}#th summary::-webkit-details-marker{display:none}
+.sw{width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:conic-gradient(var(--1) 0 33.3%,var(--2) 0 66.6%,var(--3) 0);flex:none}
+#th>div{position:absolute;right:0;top:52px;width:214px;padding:10px;border-radius:20px;background:rgba(var(--dr),.92)}#th button{display:flex;gap:12px;align-items:center;width:100%;min-height:48px;padding:0 12px;border:0;border-radius:12px;background:none;color:#fff;font-weight:600;font-size:16px;cursor:pointer;text-align:left}#th button:hover{background:rgba(255,255,255,.12)}#th button[aria-pressed=true]{background:rgba(255,255,255,.2)}
+@media(max-width:760px){header{gap:8px}}
+</style>
+<header id="top"><b><svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><g fill="#e2684a"><path d="M0 0h17v6H0zM19 0h11v6H19zM0 8h9v6H0zM11 8h19v6H11zM0 16h17v6H0zM19 16h11v6H19z"/></g></svg>Kattada</b><a class="opt" href="#prices">Prices</a><a class="opt" href="#plan">Cost and schedule</a><a class="opt" href="#services">Services</a><a class="opt" href="#projects">Projects</a><details id="th"><summary aria-label="Change colour theme"><i class="sw"></i></summary><div><button type="button" data-c="terra"><i class="sw" style="--1:#35130c;--2:#a8432a;--3:#ffb892"></i>Terracotta</button><button type="button" data-c="blue"><i class="sw" style="--1:#10204f;--2:#2b4c9e;--3:#ffcf5c"></i>Blueprint</button><button type="button" data-c="graph"><i class="sw" style="--1:#191a1d;--2:#d8d5cf;--3:#ff8a3d"></i>Graphite</button></div></details><a class="btn" href="#enquire">Get a quote</a></header>
+<main><section id="build" aria-label="How we build a house, stage by stage"><div id="stage">
+<div class="cap on"><h1>We build your home from bare ground to handover</h1><p>14 stages, 300 days, one fixed price. <span id="sc">Scroll to watch this house go up, with the real steps, days and cost of each stage.</span></p><div class="two"><a class="btn" href="#prices">See prices</a><a class="lnk" href="#enquire">Get a quote</a></div></div>
+<div class="cap"><small>Stage 1 of 14, day 1 to 10</small><h2>Soil test and marking out</h2><p>We test what the ground can carry, then mark every pillar on the cleared plot.</p><ol><li>Clear the plot, test the soil</li><li>Peg the corners, check diagonals</li><li>Mark footings in white lime</li></ol></div>
+<div class="cap"><small>Stage 2 of 14, day 11 to 18</small><h2>Excavation</h2><p>Twelve pits go down to firm soil, about 1.5 m here.</p><ol><li>Dig a pit for each pillar</li><li>Trim the sides, level the base</li><li>Engineer approves the depth</li></ol></div>
+<div class="cap"><small>Stage 3 of 14, day 19 to 34</small><h2>Footings</h2><p>Wide concrete pads spread the weight of the house into the soil.</p><ol><li>Lay a 100 mm concrete bed</li><li>Tie the steel mats and pillar bars</li><li>Cast in M25 concrete, then cure</li></ol></div>
+<div class="cap"><small>Stage 4 of 14, day 35 to 50</small><h2>Plinth</h2><p>The plinth ties all the pillars together and lifts the floor above rainwater.</p><ol><li>Refill the pits, compact in layers</li><li>Cast the plinth beams</li><li>Anti-termite treatment, floor base</li></ol></div>
+<div class="cap"><small>Stage 5 of 14, day 51 to 60</small><h2>Pillars</h2><p>Each pillar is a steel cage inside a mould, filled with concrete.</p><ol><li>Tie the steel cages</li><li>Fix the moulds and pour</li><li>Open moulds after 16 to 24 hours</li></ol></div>
+<div class="cap"><small>Stage 6 of 14, day 61 to 72</small><h2>Slab mould and steel</h2><p>A temporary deck on steel props holds the slab until it can hold itself.</p><ol><li>Set the props, check levels</li><li>Lay the plywood deck and beam moulds</li><li>Tie the steel, engineer inspects</li></ol></div>
+<div class="cap"><small>Stage 7 of 14, day 73 to 94</small><h2>Slab casting and curing</h2><p>The whole slab is poured in one day, then kept wet while it gains strength.</p><ol><li>Pump the concrete in one pour</li><li>Pond water on top to cure it</li><li>Remove the props after 14 days</li></ol></div>
+<div class="cap"><small>Stage 8 of 14, day 95 to 140</small><h2>First floor and roof slab</h2><p>The same cycle again, one floor up. No step is skipped to save days.</p><ol><li>First-floor pillars</li><li>Roof mould and steel</li><li>Roof cast, cured and released</li></ol></div>
+<div class="cap"><small>Stage 9 of 14, day 141 to 172</small><h2>Brickwork</h2><p>Each course overlaps the one below. Concrete lintels carry the wall over every opening.</p><ol><li>Ground-floor walls and lintels</li><li>First-floor walls and sunshades</li><li>Parapet and stair room</li></ol></div>
+<div class="cap"><small>Stage 10 of 14, day 173 to 190</small><h2>Wiring and plumbing</h2><p>Pipes and wires go in before plaster, so nothing is broken open later.</p><ol><li>Cut channels in the walls</li><li>Lay water, waste and wiring lines</li><li>Pressure test, fix the water tank</li></ol></div>
+<div class="cap"><small>Stage 11 of 14, day 191 to 222</small><h2>Plaster and waterproofing</h2><p>Mesh covers every joint between brick and concrete, where cracks usually start.</p><ol><li>Mesh the joints, wet the walls</li><li>Plaster inside and outside</li><li>Waterproof the roof and bathrooms</li></ol></div>
+<div class="cap"><small>Stage 12 of 14, day 223 to 256</small><h2>Flooring and false ceiling</h2><p>The house is cut open here so you can see the work inside.</p><ol><li>Lay and level the floor tiles</li><li>Hang the metal ceiling frame</li><li>Fix gypsum boards, lights, kitchen</li></ol></div>
+<div class="cap"><small>Stage 13 of 14, day 257 to 290</small><h2>Windows, doors and paint</h2><p>Frames are sealed against rain before the final coats go on.</p><ol><li>Fix frames, glass and doors</li><li>Putty, sand and prime</li><li>Two coats of paint, balcony rails</li></ol></div>
+<div class="cap"><small>Stage 14 of 14, day 291 to 300</small><h2>Handover</h2><p>You walk through with our engineer and list anything that needs fixing.</p><ol><li>Compound wall and planting</li><li>Test water, power and drains</li><li>Keys, drawings and warranty papers</li></ol></div>
+<div id="hud" class="off" aria-hidden="true"><dl><div><dt>Day of 300</dt><dd id="hd">0</dd></div><div><dt>Cost so far</dt><dd id="hc">₹0</dd></div><div><dt>Bricks laid</dt><dd id="hb">0</dd></div></dl><i><i id="bar"></i></i></div>
+</div></section>
+<style>
+#prices{--c:var(--l)}#prices .in>p{margin-top:18px}
+.inc{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:28px 0 0;padding:0}.inc li{padding:9px 16px;border-radius:99px;background:rgba(var(--dr),.92);color:#fff;font-weight:600;font-size:15px}
+#pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px;align-items:stretch}
+#pk article{padding:30px 28px;display:flex;flex-direction:column}#pk .dsp{font-size:clamp(44px,4.6vw,62px);margin-top:16px;letter-spacing:-.035em}#pk .dsp small{font:500 16px Manrope,Arial;letter-spacing:0;margin-left:6px}#pk article>p{margin-top:8px}
+#pk dl{margin:22px 0 26px}#pk dl div{padding:10px 0;border-top:1px solid rgba(var(--dr),.17)}#pk .smoke dl div{border-color:rgba(255,255,255,.2)}#pk dt{font-size:14px;opacity:.8}#pk dd{margin:0;font-weight:600;line-height:1.35}#pk .btn{margin-top:auto}
+.lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}.lists>div{padding:28px}.lists dl{margin:14px 0 0}.lists dl div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px solid rgba(var(--dr),.17)}.lists dd{margin:0;font-weight:700;text-align:right;white-space:nowrap}
+.note{font-size:15px;margin-top:26px!important}
+@media(max-width:860px){#pk{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding:6px 16px 34px;scroll-padding:16px;gap:14px}#pk article{flex:0 0 86%;scroll-snap-align:start;padding:26px 22px}.lists{grid-template-columns:minmax(0,1fr);margin-top:0}.lists>div{padding:24px 20px}}
+</style>
+<section id="prices" class="band cem lt"><div class="in"><h2>Clear prices, per square foot</h2><p>Rates include materials, labour, site supervision and GST, charged on built-up area. Every package gets the same structure. Only the finishes change.</p>
+<ul class="inc"><li>M25 concrete</li><li>Fe 550 steel</li><li>200 mm outer walls</li><li>10-year structural warranty</li></ul><div id="pk" tabindex="0" aria-label="Packages"><article class="glass up"><h3>Essential</h3><div class="dsp">₹1,950<small>per sq ft</small></div><p>Rental homes and tight budgets</p><dl><div><dt>Floor tiles</dt><dd>Up to ₹55 per sq ft</dd></div><div><dt>Main door</dt><dd>Flush door, veneer finish</dd></div><div><dt>Windows</dt><dd>Aluminium sliding</dd></div><div><dt>Paint, inside</dt><dd>Economy emulsion</dd></div><div><dt>False ceiling</dt><dd>Not included</dd></div><div><dt>Kitchen counter</dt><dd>Granite</dd></div><div><dt>Bathroom fittings</dt><dd>Up to ₹25,000 each</dd></div><div><dt>Site engineer visits</dt><dd>Twice a week</dd></div></dl><button type="button" class="btn o" data-pk="0">Estimate with Essential</button></article><article class="glass up smoke"><h3>Standard</h3><div class="dsp">₹2,350<small>per sq ft</small></div><p>Most family homes</p><dl><div><dt>Floor tiles</dt><dd>Up to ₹90 per sq ft</dd></div><div><dt>Main door</dt><dd>Teak frame, panel door</dd></div><div><dt>Windows</dt><dd>uPVC with mosquito mesh</dd></div><div><dt>Paint, inside</dt><dd>Washable emulsion</dd></div><div><dt>False ceiling</dt><dd>Living room</dd></div><div><dt>Kitchen counter</dt><dd>Granite with tiled wall</dd></div><div><dt>Bathroom fittings</dt><dd>Up to ₹45,000 each</dd></div><div><dt>Site engineer visits</dt><dd>Daily</dd></div></dl><button type="button" class="btn" data-pk="1">Estimate with Standard</button></article><article class="glass up"><h3>Premium</h3><div class="dsp">₹2,850<small>per sq ft</small></div><p>Homes with higher-end finishes</p><dl><div><dt>Floor tiles</dt><dd>Up to ₹160 per sq ft</dd></div><div><dt>Main door</dt><dd>Solid teak</dd></div><div><dt>Windows</dt><dd>uPVC, toughened glass</dd></div><div><dt>Paint, inside</dt><dd>Premium emulsion, texture wall</dd></div><div><dt>False ceiling</dt><dd>All rooms, with cove lights</dd></div><div><dt>Kitchen counter</dt><dd>Quartz with tiled wall</dd></div><div><dt>Bathroom fittings</dt><dd>Up to ₹90,000 each</dd></div><div><dt>Site engineer visits</dt><dd>Daily, with weekly video report</dd></div></dl><button type="button" class="btn o" data-pk="2">Estimate with Premium</button></article></div><div class="lists"><div class="glass up"><h3>Add to any package</h3><dl><div><dt>Underground water sump</dt><dd>₹25 per litre</dd></div><div><dt>Compound wall</dt><dd>₹2,100 per running ft</dd></div><div><dt>Borewell, drilling only</dt><dd>₹130 per ft</dd></div><div><dt>Modular kitchen</dt><dd>from ₹1.8 lakh</dd></div><div><dt>Rooftop solar</dt><dd>₹60,000 per kW</dd></div><div><dt>Home lift, 3 stops</dt><dd>from ₹9 lakh</dd></div></dl></div><div class="glass up"><h3>Smaller jobs, labour and material</h3><dl><div><dt>200 mm brick wall</dt><dd>₹165 per sq ft</dd></div><div><dt>Plastering, both coats</dt><dd>₹58 per sq ft</dd></div><div><dt>Gypsum false ceiling</dt><dd>₹95 per sq ft</dd></div><div><dt>Tile laying, without tiles</dt><dd>₹48 per sq ft</dd></div><div><dt>Repainting, two coats</dt><dd>₹22 per sq ft</dd></div><div><dt>Terrace waterproofing</dt><dd>₹65 per sq ft</dd></div></dl></div></div>
+<p class="note">Demo rates for a fictional company. The package rates sit within the range Bengaluru builders published in late 2026. The add-on and small-job rates are placeholders. Replace them all with your own.</p></div></section>
+<style>
+#plan{--c:var(--b)}#plan .in>p{margin-top:18px}
+#plan .g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;margin-top:38px;align-items:start}#plan .g>div,#plan .g>ol{padding:30px 28px}#ctl{display:grid;gap:22px;position:sticky;top:88px}
+#plan label[for=ar]{display:flex;justify-content:space-between;font-weight:600}#ao{font-weight:700}
+#tot{border-top:1px solid rgba(255,255,255,.25);padding-top:22px}#tot b{display:block;font-size:clamp(46px,5vw,68px);color:var(--a);letter-spacing:-.035em;font-variant-numeric:tabular-nums}#tot span{display:block;margin-top:8px}
+#gan{list-style:none;margin:0}#gan li{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,10fr) 84px;gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.16)}#gan li:last-child{border:0}#gan li>span:first-child{font-weight:600;line-height:1.3}#gan small{display:block;font-size:14px;font-weight:400;opacity:.82}#gan .t{position:relative;height:12px;border-radius:9px;background:rgba(255,255,255,.12)}#gan .t i{position:absolute;top:0;height:100%;min-width:12px;border-radius:9px;background:var(--a)}#gan b{text-align:right;font-variant-numeric:tabular-nums}
+.sup{margin-top:20px;padding:30px 28px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px)}.sup ul{list-style:none;margin:0;padding:0}.sup li{padding:8px 0}.sup li span{display:flex;justify-content:space-between;gap:12px}.sup li i{display:block;height:10px;border-radius:9px;background:var(--a);margin-top:7px}
+@media(max-width:860px){#plan .g,.sup{grid-template-columns:minmax(0,1fr)}#ctl{position:relative;top:0}#plan .g>div,#plan .g>ol,.sup{padding:24px 20px}#gan li{grid-template-columns:minmax(0,1fr) 84px;gap:8px 12px}#gan .t{grid-column:1/-1;grid-row:2;height:8px}}
+</style>
+<section id="plan" class="band bri dk"><div class="in"><h2>Your cost and schedule</h2><p>Set your house size to see the total and what you pay at each stage. You pay for a stage only when it is finished and checked.</p>
+<div class="g"><div id="ctl" class="glass smoke"><div><label for="ar"><span>Built-up area, all floors</span><output id="ao"></output></label><input type="range" id="ar" min="600" max="6000" step="50" value="1900"></div>
+<fieldset class="seg t3"><legend>Floors</legend><label><input type="radio" name="fl" id="fl1" value="1"><span>Ground</span></label><label><input type="radio" name="fl" id="fl2" value="2" checked><span>Ground + 1</span></label><label><input type="radio" name="fl" id="fl3" value="3"><span>Ground + 2</span></label></fieldset>
+<fieldset class="seg t3"><legend>Package</legend><label><input type="radio" name="pa" id="pk0" value="1950"><span>Essential</span></label><label><input type="radio" name="pa" id="pk1" value="2350" checked><span>Standard</span></label><label><input type="radio" name="pa" id="pk2" value="2850"><span>Premium</span></label></fieldset>
+<div id="tot" aria-live="polite"><b class="dsp" id="tv"></b><span id="td"></span></div><a class="btn" href="#enquire" id="use">Send this estimate</a></div><ol id="gan" class="glass smoke"></ol></div>
+<div class="sup glass smoke"><div><h3>Why some weeks look quiet</h3><p style="margin-top:12px">Concrete needs time before it can carry weight. We follow the minimum support times in the Indian code, IS 456. These are for ordinary cement; blended cement needs longer.</p></div><ul><li><span>Pillar moulds<b>16 to 24 hours</b></span><i style="width:4.7%"></i></li><li><span>Slab deck, props stay in<b>3 days</b></span><i style="width:14.3%"></i></li><li><span>Slab props, spans over 4.5 m<b>14 days</b></span><i style="width:66.7%"></i></li><li><span>Beam props, spans over 6 m<b>21 days</b></span><i style="width:100%"></i></li></ul></div></div></section>
+<style>#services{--c:var(--g)}#sv{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;margin-top:40px}#sv article{grid-column:span 4;padding:28px 26px 32px}#sv article:nth-child(4n+2),#sv article:nth-child(4n+3){grid-column:span 2}#sv svg{color:var(--al)}#sv .smoke svg{color:var(--a)}#sv h3{margin-top:18px}#sv p{margin-top:10px}
+@media(max-width:860px){#sv{grid-template-columns:minmax(0,1fr);gap:14px}#sv article:nth-child(n){grid-column:1;display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 18px;padding:22px 20px}#sv svg{grid-row:1/3}#sv h3{margin:0}#sv p{margin-top:8px}}</style>
+<section id="services" class="band gra lt"><div class="in"><h2>What we take on</h2><div id="sv"><article class="glass up smoke"><svg viewBox="0 0 48 48" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 22 24 8l18 14M11 19v21h26V19M20 40V28h8v12"/></svg><h3>House construction</h3><p>Independent houses and villas, from an empty plot to the keys. Labour only, or labour with materials.</p></article><article class="glass up"><svg viewBox="0 0 48 48" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 8h30v6H9zM14 14v20M34 14v20M8 34h12v6H8zM28 34h12v6H28zM14 24h20"/></svg><h3>Structural design</h3><p>Column, beam, slab and footing design with bar bending schedules.</p></article><article class="glass up"><svg viewBox="0 0 48 48" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 8h32v32H8zM8 22h16V8M24 22v6M24 34v6M24 28h16"/></svg><h3>Drawings and approvals</h3><p>Floor plans, elevations and the document set your local authority asks for.</p></article><article class="glass up"><svg viewBox="0 0 48 48" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 20 24 10l19 10v20H5zM14 40V27h20v13M14 33h20"/></svg><h3>Offices and warehouses</h3><p>Concrete and steel buildings, with loading bays, trimix floors and fire access planned from the start.</p></article><article class="glass up"><svg viewBox="0 0 48 48" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M18 8 8 40M30 8l10 32M24 9v6M24 21v6M24 33v7"/></svg><h3>Roads, drains and site works</h3><p>Layout levelling, internal roads, storm drains, culverts, compound walls and water tanks.</p></article><article class="glass up"><svg viewBox="0 0 48 48" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 24h32v16H8zM12 24V12h12M30 18v-10M25 13l5-5 5 5M24 24l-4 6 6 3-4 7"/></svg><h3>Repairs and extra floors</h3><p>Crack and leak repair, column strengthening, and checks before you add a storey.</p></article></div></div></section>
+<style>#projects{--c:color-mix(in srgb,var(--d) 78%,#8b8b8b)}#projects .head{display:flex;gap:20px;align-items:end;flex-wrap:wrap}#projects .head>div:first-child{margin-right:auto}
+.nav{display:flex;gap:10px}.nav button{width:52px;height:52px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font-size:21px;border-radius:50%;cursor:pointer;transition:background .2s,transform .15s}.nav button:hover{background:var(--a);color:var(--ink)}.nav button:active{transform:scale(.94)}
+#track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;margin:38px -16px 0;padding:4px 16px 30px;scroll-padding:16px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.4) transparent}
+#track figure{margin:0;flex:0 0 min(86%,620px);scroll-snap-align:start;position:relative;border-radius:24px;overflow:hidden;box-shadow:0 26px 50px -24px #000}#track svg{display:block;width:100%;aspect-ratio:560/430;height:auto}#track figcaption{position:absolute;inset:auto 14px 14px;padding:16px 20px;border-radius:18px}#track p{margin-top:4px;font-size:16px}@media(max-width:760px){#track figure{background:var(--d);display:flex;flex-direction:column}#track figcaption{position:relative;inset:auto;border:0;border-radius:0;flex:1;box-shadow:none;padding:18px 20px 22px}}</style>
+<section id="projects" class="band cem dk"><div class="in"><div class="head"><div><h2>Recent projects</h2><p style="margin-top:14px">Sample projects for this demo.</p></div><div class="nav"><button id="pv" aria-label="Previous project">←</button><button id="nx" aria-label="Next project">→</button></div></div><div id="track" tabindex="0" aria-label="Projects"></div></div></section>
+<style>#calc{--c:var(--l)}#cg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,60px);align-items:center;margin-top:38px;padding:clamp(22px,3vw,44px)}#cg label[for]{display:flex;justify-content:space-between;font-weight:600;margin-top:14px}#cg output{font-weight:700}#cg .seg{margin-top:16px}
+#res{display:flex;flex-wrap:wrap;gap:18px 40px;margin-top:26px}#res b{display:block;font:700 clamp(36px,4.4vw,56px)/1 Manrope,Arial;letter-spacing:-.03em;font-variant-numeric:tabular-nums}#res div:first-child b{color:var(--al)}#wall{width:100%;display:block}
+@media(max-width:860px){#cg{grid-template-columns:minmax(0,1fr)}#res{gap:16px 28px}#res b{font-size:34px}}</style>
+<section id="calc" class="band cem lt"><div class="in"><h2>How many bricks does your wall need?</h2><div id="cg" class="glass"><div>
+<label for="len">Length <output id="lo"></output></label><input type="range" id="len" min="1" max="15" step=".5" value="6">
+<label for="hei">Height <output id="ho"></output></label><input type="range" id="hei" min="1" max="4" step=".1" value="3">
+<label for="ope">Doors and windows <output id="oo"></output></label><input type="range" id="ope" min="0" max="8" step=".5" value="2">
+<fieldset class="seg"><legend>Wall thickness</legend><label><input type="radio" name="thk" id="tk2" value=".2" checked><span>200 mm, outer</span></label><label><input type="radio" name="thk" id="tk1" value=".1"><span>100 mm, partition</span></label></fieldset></div>
+<div><svg id="wall" role="img" aria-label="The wall drawn to scale beside a person"></svg><div id="res" aria-live="polite"></div>
+<p style="margin-top:18px;font-size:15px">Estimate for 190 × 90 × 90 mm bricks with 10 mm joints and 1:6 cement mortar. Includes 5% extra bricks for breakage.</p></div></div></div></section>
+<style>#faq{--c:var(--d)}#faq .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,72px)}#faq details{margin-bottom:12px;border-radius:18px}#faq summary{font-weight:700;font-size:19px;line-height:1.3;padding:19px 60px 19px 22px;cursor:pointer;list-style:none;position:relative}#faq summary::-webkit-details-marker{display:none}#faq summary::after{content:"";position:absolute;right:22px;top:50%;width:16px;height:16px;margin-top:-8px;background:linear-gradient(var(--a),var(--a)) 50%/100% 2.5px no-repeat,linear-gradient(var(--a),var(--a)) 50%/2.5px 100% no-repeat;transition:transform .25s}#faq details[open] summary::after{transform:rotate(45deg)}#faq details p{padding:0 22px 22px}@media(max-width:860px){#faq .in{grid-template-columns:minmax(0,1fr)}}</style>
+<section id="faq" class="band gra dk"><div class="in"><h2>Questions people ask first</h2><div><details class="glass smoke" open><summary>What is not included in the price?</summary><p>Government approval fees, water and power connection charges, the borewell, the compound wall and loose furniture. We list these separately in your quote so the total holds no surprises.</p></details><details class="glass smoke"><summary>Can the price change after we sign?</summary><p>Only if you change the design, or if the soil test calls for a deeper or different foundation. Either way you approve the new amount in writing before work continues.</p></details><details class="glass smoke"><summary>What if I want to change something midway?</summary><p>Finishes can change until we order them. Moving a wall is simple before brickwork. Moving a pillar is not possible once the footings are cast.</p></details><details class="glass smoke"><summary>What happens during the monsoon?</summary><p>We plan excavation and slab casting around heavy rain where we can. Brickwork and inside work carry on. The schedule in your contract includes an allowance for rain days.</p></details><details class="glass smoke"><summary>Who checks the quality?</summary><p>Our site engineer signs off each stage before the next one starts. You get the soil report, concrete test results and photos of the steel before every pour.</p></details></div></div></section>
+<style>#enquire{--c:var(--l)}#enquire .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,64px);align-items:start}#enquire .w1{padding:30px 28px}
+#enquire dl{margin:26px 0 0}#enquire dl div{padding:12px 0;border-top:1px solid rgba(var(--dr),.17)}#enquire dt{font-size:15px}#enquire dd{margin:0;font-size:20px;font-weight:700}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding:clamp(24px,3vw,40px)}form .w{grid-column:1/-1}
+.fl{position:relative;display:block}.fl input,.fl textarea{display:block;width:100%;min-height:62px;padding:27px 18px 9px;font-size:17px;border:1px solid rgba(255,255,255,.3);border-radius:16px;background:rgba(255,255,255,.1);color:#fff;transition:border-color .2s,background .2s;resize:vertical}.fl textarea{min-height:120px}.fl input:focus,.fl textarea:focus{outline:0;border-color:var(--a);background:rgba(255,255,255,.17);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 35%,transparent)}
+.fl span{position:absolute;left:19px;top:19px;pointer-events:none;transition:.18s;transform-origin:0 0;color:#ffffffd9}.fl :focus~span,.fl :not(:placeholder-shown)~span{transform:translateY(-11px) scale(.8);color:var(--a)}
+#att{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:14px 18px;border-radius:16px;background:rgba(255,255,255,.12)}#att b{display:block;font-size:19px}#att a{flex:none}#att small{font-size:14px}#ok{margin-top:14px;font-weight:600}
+footer{position:relative;background:var(--d);color:#fff;padding:44px max(5vw,16px);font-size:16px}footer .in{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}footer .in>span{margin-right:auto}footer a{min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}.cr{flex-basis:100%;border-top:1px solid rgba(255,255,255,.2);padding-top:18px}.cr a{color:var(--a);font-weight:700}
+@media(max-width:860px){#enquire .in{grid-template-columns:minmax(0,1fr)}form{gap:14px}}@media(max-width:420px){form{grid-template-columns:minmax(0,1fr)}}</style>
+<section id="enquire" class="band bri lt"><div class="in"><div class="glass w1"><h2>Tell us about your plot</h2><p style="margin-top:16px">Share the basics and we will call to arrange a site visit.</p><dl><div><dt>Phone (sample)</dt><dd>080 5550 0142</dd></div><div><dt>Email (sample)</dt><dd>hello@kattada.example</dd></div><div><dt>Site office (sample)</dt><dd>Bengaluru, Karnataka</dd></div></dl></div>
+<form id="f" class="glass smoke"><fieldset class="seg w"><legend>What do you want to build?</legend><label><input type="radio" name="ty" id="ty0" value="House" checked><span>House</span></label><label><input type="radio" name="ty" id="ty1" value="Extra floor"><span>Extra floor</span></label><label><input type="radio" name="ty" id="ty2" value="Office or shop"><span>Office or shop</span></label><label><input type="radio" name="ty" id="ty3" value="Warehouse"><span>Warehouse</span></label><label><input type="radio" name="ty" id="ty4" value="Repair"><span>Repair</span></label></fieldset>
+<label class="fl"><input id="nm" required autocomplete="name" placeholder=" "><span>Your name</span></label><label class="fl"><input id="ph" type="tel" required autocomplete="tel" placeholder=" "><span>Phone number</span></label><label class="fl w"><textarea id="ms" rows="3" placeholder=" "></textarea><span>Plot location, size, anything else</span></label>
+<div id="att" class="w"><div><small>Your estimate goes with this</small><b id="ae"></b></div><a href="#plan">Change</a></div><div class="w"><button class="btn">Request a site visit</button><p id="ok" role="status"></p></div></form></div></section>
+</main><footer><div class="in"><span>Kattada civil works. Demo website for a fictional company.</span><a href="#build">Watch the build</a><a href="#prices">Prices</a><a href="#calc">Brick calculator</a><a href="#faq">FAQ</a><div class="cr">Designed and built by <a href="https://idharynlabs.sanjayyykumar23.workers.dev/">Idharyn Labs</a></div></div></footer>
+<script>{
+const $=i=>document.getElementById(i),R=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const grid=(x,y,c,r,dx,dy,w,h,f)=>Array.from({length:c*r},(_,i)=>R(x+i%c*dx,y+(i/c|0)*dy,w,h,typeof f=='function'?f(i):f)).join('');
+const tree=(x,y,s)=>`<path d="M${x-3*s} ${y}h${6*s}v${-34*s}h${-6*s}z" fill="#5a3a28"/><circle cx="${x}" cy="${y-50*s}" r="${26*s}" fill="#2f7a48"/><path d="M${x} ${y-76*s}a${26*s} ${26*s} 0 0 1 0 ${52*s}a${34*s} ${34*s} 0 0 0 0 ${-52*s}" fill="#22603a"/>`;
+const lit=i=>'0110100110'[i*7%10]=='1'?'#ffd98a':'#28477f';
+const P=[
+['Courtyard house','Two floors, 2,400 sq ft, built in 11 months','#7db7e0',R(0,300,560,60,'#3f8a55')+R(120,170,300,130,'#b14a2c')+R(100,160,350,12,'#fff')+R(170,70,190,90,'#c65a39')+R(330,70,30,90,'#9a3d22')+R(155,60,225,12,'#fff')+R(390,172,30,128,'#8d3019')+grid(190,90,3,1,54,0,38,48,'#1f3a6e')+R(150,200,110,60,'#1f3a6e')+R(300,200,54,100,'#6b4229')+tree(70,302,1.2)+tree(490,302,1.6),'#3f8a55'],
+['Eight-floor apartments','32 flats with basement parking, 26 months','#e9a27c',R(0,310,560,50,'#5b5552')+R(170,40,200,270,'#f3efe9')+R(370,40,40,270,'#cfc6bb')+R(160,30,260,12,'#a63d22')+grid(188,56,4,8,45,31,30,19,lit)+grid(182,76,4,8,45,31,42,4,'#a63d22')+R(40,150,110,160,'#c7805f')+R(430,190,100,120,'#c7805f')+tree(150,312,.8)+tree(440,312,.9),'#5b5552'],
+['Steel-frame warehouse','40,000 sq ft clear span, 9 months','#9cc4d9',R(0,290,560,70,'#8f8a84')+'<path d="M40 150L280 90L520 150V290H40z" fill="#2459b8"/><path d="M30 152L280 88L530 152V138L280 74L30 138z" fill="#fff"/>'+grid(60,160,22,1,20.5,0,3,130,'#1b4793')+grid(90,200,3,1,140,0,100,90,'#dfe5ea')+grid(90,212,3,6,140,13,100,2,'#aab4bd')+R(380,240,120,44,'#ffc94d')+R(470,250,30,20,'#28477f')+'<circle cx="405" cy="288" r="11" fill="#222"/><circle cx="480" cy="288" r="11" fill="#222"/>','#8f8a84'],
+['Layout road and culvert','1.2 km road with storm drains, 6 months','#f2c79b','<path d="M0 190Q140 120 300 180T560 160V360H0z" fill="#5d9a5f"/>'+R(0,210,560,30,'#4a4745')+grid(10,223,14,1,42,0,22,4,'#fff')+R(0,238,560,14,'#d8d4cd')+R(0,252,560,108,'#a9a49c')+'<path d="M90 360V320a55 55 0 0 1 110 0v40zM225 360V320a55 55 0 0 1 110 0v40zM360 360V320a55 55 0 0 1 110 0v40z" fill="#3a5a78"/><path d="M90 345h110v15H90zM225 345h110v15H225zM360 345h110v15H360z" fill="#7fb4d6"/>'+grid(20,186,14,1,40,0,5,24,'#fff')+R(0,190,560,5,'#fff'),'#7fb4d6']];
+$('track').innerHTML=P.map(p=>`<figure><svg viewBox="0 -30 560 430" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Drawing of ${p[0].toLowerCase()}">${R(0,-30,560,430,p[2])}<circle cx="470" cy="62" r="24" fill="#fff" opacity=".75"/>${p[3]}${R(0,359,560,45,p[4])}</svg><figcaption class="glass smoke"><h3>${p[0]}</h3><p>${p[1]}</p></figcaption></figure>`).join('');
+const go=d=>$('track').scrollBy({left:d*$('track').firstChild.offsetWidth,behavior:'smooth'});
+$('pv').onclick=()=>go(-1);$('nx').onclick=()=>go(1);
+
+const calc=()=>{const L=+$('len').value,H=+$('hei').value,t=+document.querySelector('[name=thk]:checked').value,O=Math.min(+$('ope').value,L*H*.6),V=(L*H-O)*t,n=x=>x.toLocaleString('en-IN');
+$('lo').textContent=L+' m';$('ho').textContent=H+' m';$('oo').textContent=O.toFixed(1)+' m²';
+$('res').innerHTML=[[n(Math.ceil(V*525)),'bricks'],[n(Math.ceil(V*1.26)),'bags of cement (50 kg)'],[(V*.263).toFixed(1)+' m³','sand']].map(a=>`<div><b>${a[0]}</b>${a[1]}</div>`).join('');
+const W=Math.max(L+1.6,6),k=600/W,h=Math.max(H,1.9)*k+16,g=h-8;$('wall').setAttribute('viewBox',`0 0 600 ${h}`);
+let s=R(1.4*k,g-H*k,L*k,H*k,'#cfc5ba');const bw=.2*k,bh=.1*k,ow=Math.min(Math.sqrt(O*1.2),L*.75),oh=ow?O/ow:0;
+for(let r=0;r*.1<H-.01;r++)for(let c=-(r%2)/2;c*.2<L-.01;c++){const a=Math.max(0,c*bw),b=Math.min(L*k,(c+1)*bw);s+=R((1.4*k+a).toFixed(1),(g-(r+1)*bh).toFixed(1),Math.max(0,b-a-k*.012).toFixed(1),(bh-k*.012).toFixed(1),['#a63d22','#b54a2c','#983519','#bd5434'][(r*7+Math.ceil(c)*5)%4])}
+if(O){const x=1.4*k+(L-ow)*k/2,y=g-Math.min(H-.15,oh+(H-oh)/2)*k;s+=R(x-3,y-3,ow*k+6,oh*k+6,'#fff')+R(x,y,ow*k,oh*k,'#7db7e0')+R(x+ow*k/2-1.5,y,3,oh*k,'#fff')}
+const x=.7*k,q=1.7*k;s+=`<g fill="#17409a"><circle cx="${x}" cy="${g-q*.92}" r="${q*.075}"/><path d="M${x-q*.12} ${g-q*.8}q${q*.12} ${-q*.06} ${q*.24} 0l${q*.03} ${q*.36}h${-q*.06}l${-q*.02} ${q*.44}h${-q*.07}l${-q*.02} ${-q*.4}l${-q*.02} ${q*.4}h${-q*.07}l${-q*.02} ${-q*.44}h${-q*.06}z"/></g>`+R(0,g,600,3,'#1b1a19');$('wall').innerHTML=s};
+for(const i of['len','hei','ope','tk1','tk2'])$(i).addEventListener('input',calc);calc();
+$('f').onsubmit=e=>{e.preventDefault();$('ok').textContent='Thanks, '+$('nm').value.trim()+'. This is a demo, so nothing was sent. On a live site this would reach your inbox.'};
+}</script>
+<script>
+// Rates, areas and stage data used by the 3D build and the estimator
+const RATE=2350,HOUSE=1900,DAYS=[0, 10, 18, 34, 50, 60, 72, 94, 140, 172, 190, 222, 256, 290, 300],SHARE=[2, 2, 7, 6, 4, 8, 6, 14, 11, 9, 8, 12, 9, 2],STAGES=['Soil test and marking out', 'Excavation', 'Footings', 'Plinth', 'Pillars', 'Slab mould and steel', 'Slab casting and curing', 'First floor and roof slab', 'Brickwork', 'Wiring and plumbing', 'Plaster and waterproofing', 'Flooring and false ceiling', 'Windows, doors and paint', 'Handover'];
+const INR=x=>x>=1e7?'₹'+(x/1e7).toFixed(2)+' crore':x>=1e5?'₹'+(x/1e5).toFixed(x<1e6?2:1)+' lakh':'₹'+Math.round(x).toLocaleString('en-IN');
+Object.assign(window,{RATE,HOUSE,DAYS,SHARE,INR});
+{const $=i=>document.getElementById(i),Q=n=>document.querySelector(`[name=${n}]:checked`);let shown=0,tw;const roll=t=>{cancelAnimationFrame(tw);const a=shown||t,s=performance.now(),st=n=>{const k=Math.min(1,(n-s)/350),e=1-(1-k)**3;shown=a+(t-a)*e;$('tv').textContent=INR(shown);if(k<1)tw=requestAnimationFrame(st)};st(s)};
+const plan=()=>{const a=+$('ar').value,f=+Q('fl').value,t=a*Q('pa').value,d=Math.round((140+45*f+a*.0368)/5)*5,k=d/300;
+$('ao').textContent=a.toLocaleString('en-IN')+' sq ft';roll(t);$('td').textContent=`About ${d} days, or ${Math.round(d/30.4)} months, after approvals`;$('ae').textContent=`${a.toLocaleString('en-IN')} sq ft, ${Q('pa').nextSibling.textContent}, ${INR(t)}`;
+$('gan').innerHTML=STAGES.map((s,i)=>{const x=Math.round(DAYS[i]*k)+1,y=Math.round(DAYS[i+1]*k);return`<li><span>${f==1&&i==7?'Roof slab finishing and stair room':f==3&&i==7?'Upper floors and roof slab':s}<small>Day ${x} to ${y}</small></span><span class="t"><i style="left:${DAYS[i]/3}%;width:${(DAYS[i+1]-DAYS[i])/3}%"></i></span><b>${INR(t*SHARE[i]/100).replace(' lakh',' L').replace(' crore',' Cr')}</b></li>`}).join('')};
+for(const e of document.querySelectorAll('#ar,[name=fl],[name=pa]'))e.addEventListener('input',plan);plan();
+document.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{$('pk'+b.dataset.pk).click();$('plan').scrollIntoView()});
+// slider fill
+const fillR=e=>e.style.setProperty('--p',(e.value-e.min)/(e.max-e.min)*100+'%');document.querySelectorAll('input[type=range]').forEach(e=>{fillR(e);e.addEventListener('input',()=>fillR(e))});
+// light follows the pointer on glass
+if(matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{const g=e.target.closest?.('.glass');if(g){const r=g.getBoundingClientRect();g.style.setProperty('--x',e.clientX-r.left+'px');g.style.setProperty('--y',e.clientY-r.top+'px')}},{passive:true});
+// colour themes
+const TH={'terra': ['#35130c', '#a8432a', '#ffb892'], 'blue': ['#10204f', '#2b4c9e', '#ffcf5c'], 'graph': ['#191a1d', '#d8d5cf', '#ff8a3d']},root=document.documentElement,theme=c=>{if(!TH[c])c='terra';root.dataset.c=c;const s=document.querySelector('#th summary .sw');TH[c].forEach((x,i)=>s.style.setProperty('--'+(i+1),x));document.querySelectorAll('#th button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==c))};
+let saved;try{saved=localStorage.getItem('kattada-theme')}catch(e){}theme(saved);
+document.querySelectorAll('#th button').forEach(b=>b.onclick=()=>{theme(b.dataset.c);$('th').open=false;try{localStorage.setItem('kattada-theme',b.dataset.c)}catch(e){}});
+addEventListener('pointerdown',e=>{if(!$('th').contains(e.target))$('th').open=false});addEventListener('keydown',e=>{if(e.key=='Escape')$('th').open=false});
+const io=new IntersectionObserver(e=>$('top').classList.toggle('solid',!e[0].isIntersecting),{rootMargin:'0px 0px -92% 0px'});io.observe($('build'))}
+</script>
+<script src="three.min.js"></script>
+<script>{
+const $=i=>document.getElementById(i),stage=$('stage'),root=document.documentElement;
+const caps=[...document.querySelectorAll('.cap')],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let gl;try{gl=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){}
+if(still||!gl){root.classList.add('still');$('sc').hidden=true}
+if(!gl)stage.style.paddingTop='110px';
+else{
+const T=THREE,PI=Math.PI,C=h=>new T.Color(h).convertSRGBToLinear(),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),seg=(p,a,b)=>cl((p-a)/(b-a)),ease=t=>1-(1-t)**3,io=t=>t*t*(3-2*t),mix=(a,b,t)=>a+(b-a)*t;
+let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+const small=innerWidth<=760;
+gl.outputEncoding=T.sRGBEncoding;gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFSoftShadowMap;gl.localClippingEnabled=true;stage.prepend(gl.domElement);
+const sc=new T.Scene(),cam=new T.PerspectiveCamera(28,1,.5,220);sc.fog=new T.Fog(0,40,95);
+const hemi=new T.HemisphereLight(C('#dcebff'),C('#94806a'),.8),sun=new T.DirectionalLight(C('#fff0d8'),1.45);
+sun.position.set(11,18,14);sun.castShadow=true;sun.shadow.mapSize.setScalar(small?1536:2048);sun.shadow.bias=-.0006;sun.shadow.normalBias=.035;
+Object.assign(sun.shadow.camera,{left:-15,right:15,top:14,bottom:-14,near:2,far:55});sc.add(hemi,sun);
+
+// clipping planes: section cut, plaster rising, paint sweeping, pipes rising
+const V=(x,y,z)=>new T.Vector3(x,y,z),CUT=new T.Plane(V(0,0,-1),30),PLY=new T.Plane(V(0,-1,0),0),PNT=new T.Plane(V(-1,0,0),0),PIP=new T.Plane(V(0,-1,0),0);
+const M=(c,o={})=>new T.MeshStandardMaterial({color:C(c),roughness:.92,...o}),H_=(c,o={})=>M(c,{clippingPlanes:[CUT],clipShadows:true,side:T.DoubleSide,...o});
+const BG=new T.BoxGeometry(1,1,1),CY=new T.CylinderGeometry(1,1,1,6),CYS=new T.CylinderGeometry(1,1,1,20);
+const add=(g,m,p,x,y,z,w,h,d,sh=true)=>{const b=new T.Mesh(g,m);b.position.set(x,y,z);b.scale.set(w,h,d);b.castShadow=sh;b.receiveShadow=true;p.add(b);return b};
+const box=(x,y,z,w,h,d,m,p=sc,sh=true)=>add(BG,m,p,x,y,z,w,h,d,sh);
+const span=(x0,x1,y0,y1,z0,z1,m,p=sc,sh=true)=>box((x0+x1)/2,(y0+y1)/2,(z0+z1)/2,x1-x0,y1-y0,z1-z0,m,p,sh);
+const grp=(p=sc)=>{const g=new T.Group();p.add(g);return g},O=new T.Object3D(),UP=V(0,1,0);
+const bars=(list,mat,p=sc,sh=false)=>{const m=new T.InstancedMesh(CY,mat,list.length);list.forEach(([a,b,r],i)=>{const A=V(...a),B=V(...b),d=B.clone().sub(A);O.position.copy(A).lerp(B,.5);O.quaternion.setFromUnitVectors(UP,d.clone().normalize());O.scale.set(r,d.length(),r);O.updateMatrix();m.setMatrixAt(i,O.matrix)});m.castShadow=sh;m.frustumCulled=false;p.add(m);return m};
+const vis=(o,k)=>{o.visible=k>.001;return Math.max(k,.001)};
+const soilC='#8a5f41',soil=M(soilC),steel=M('#7d3f28',{roughness:.6}),tube=M('#8f979e',{roughness:.45,metalness:.5}),ply=H_('#c9954f'),conc=H_('#a9a6a0'),edge=H_('#a9a6a0'),yl=M('#f0b323'),dark=M('#26282d'),rub=M('#1c1c1e'),white=M('#f4f2ee');
+
+// ---- dimensions (metres)
+const F=.45,H=3,SH=.18,BM=.25,ch=2.75/17,BL=.4,Y1=F,Y2=F+H+SH,Y3=Y2+H+SH,zF=3.5,zB=-3.5;
+const cx=[-4.85,-2.35,2.85,4.85],cz=[-3.35,0,3.35],cols0=cx.flatMap(x=>cz.map(z=>[x,z])),cols1=cols0.filter(c=>c[0]<4);
+
+// ---- ground with twelve real pits
+const hole=(s,[x,z])=>{const h=new T.Path();h.moveTo(x-.8,-z-.8);h.lineTo(x+.8,-z-.8);h.lineTo(x+.8,-z+.8);h.lineTo(x-.8,-z+.8);s.holes.push(h)};
+const gs=new T.Shape();gs.absarc(0,0,110,0,PI*2);const ps=new T.Shape([[-7,-5.6],[7,-5.6],[7,5.6],[-7,5.6]].map(a=>new T.Vector2(...a)));cols0.forEach(c=>{hole(gs,c);hole(ps,c)});
+const gm=M('#77854c'),pm=M(soilC);
+const flat=(g,m,y)=>{const q=new T.Mesh(g,m);q.rotation.x=-PI/2;q.position.y=y;q.receiveShadow=true;sc.add(q);return q};
+flat(new T.ShapeGeometry(gs,40),gm,0);const patch=flat(new T.ShapeGeometry(ps),pm,.015);
+const wallM=M('#7a5136',{side:T.BackSide}),pits=cols0.map(([x,z])=>[box(x,-.8,z,1.6,1.6,1.6,wallM,sc,false),box(x,-.8,z,1.6,1.6,1.6,pm,sc,false)]);
+const road=box(0,.02,14.5,220,.04,5.5,M('#4b4a4c'),sc,false);for(let i=-9;i<10;i++)box(i*4,.05,14.5,1.8,.02,.14,white,sc,false);box(0,.06,11.3,220,.12,.9,M('#b5b0a7'),sc,false);
+// neighbours
+{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,64,64);x.fillStyle='#7f95aa';x.fillRect(14,16,36,30);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.wrapS=t.wrapT=T.RepeatWrapping;
+[[-19,-13,8,7,'#e3cdb0'],[-9,-20,9,10,'#d8dde0'],[2,-21,8,7,'#e8b99a'],[13,-19,9,13,'#d9d3c6'],[23,-12,8,7,'#c9d6cf'],[-28,-24,11,16,'#d5cbbb'],[26,-30,12,19,'#dcd6d0'],[4,-38,14,22,'#cfd4da'],[-15,-40,12,18,'#e0d4c4']].forEach(([a,b,w,h,col])=>{const q=t.clone();q.needsUpdate=true;q.repeat.set(Math.round(w/2.6),Math.round(h/3.2));const f=M(col,{map:q}),t0=M(col);box(a,h/2,b,w,h,7,[f,f,t0,t0,f,f],sc,false)})}
+// weeds on the empty plot
+const weeds=Array.from({length:26},()=>{const s=.15+rnd()*.3,m=new T.Mesh(new T.IcosahedronGeometry(s,0),M('#6f8443',{flatShading:true}));m.position.set(-6.5+rnd()*13,s*.5,-5+rnd()*10);m.castShadow=true;sc.add(m);return m});
+
+// ---- setting out: pegs, string, lime
+const mark=grp(),lime=M('#ffffff',{emissive:C('#ffffff'),emissiveIntensity:.35});
+cols0.forEach(([x,z])=>{for(const s of[-.8,.8]){box(x+s,.03,z,.07,.02,1.67,lime,mark,false);box(x,.03,z+s,1.67,.02,.07,lime,mark,false)}});
+const pegs=grp(),wood=M('#b98a52'),strg=[];for(const x of cx)for(const z of[-5,5]){box(x,.35,z,.09,.7,.09,wood,pegs)}for(const z of cz)for(const x of[-6.4,6.4])box(x,.35,z,.09,.7,.09,wood,pegs);
+cx.forEach(x=>strg.push([[x,.6,-5],[x,.6,5],.014]));cz.forEach(z=>strg.push([[-6.4,.6,z],[6.4,.6,z],.014]));const string=bars(strg,M('#ffd54d',{emissive:C('#ffd54d'),emissiveIntensity:.4}),pegs);
+
+// ---- excavator and soil heaps
+const ex=grp();ex.position.set(-2.8,0,-7.3);ex.rotation.y=-PI/2;for(const z of[-.8,.8]){box(0,.35,z,2.9,.65,.5,rub,ex);for(const x of[-1.1,0,1.1]){const w=add(CYS,dark,ex,x,.35,z+.26*Math.sign(z),.22,.06,.22);w.rotation.x=PI/2}}
+const cab=grp(ex);cab.position.y=.75;box(-.3,.55,0,2.3,.9,1.9,yl,cab);box(.35,1.35,-.45,1,.9,.9,M('#3b4c5c',{roughness:.2}),cab);box(-1.2,.6,0,.5,1,1.9,dark,cab);const bm=grp(cab);bm.position.set(.7,.7,.35);box(1.2,0,0,2.6,.32,.28,yl,bm);const st=grp(bm);st.position.x=2.45;box(.85,0,0,1.9,.24,.22,yl,st);const bk=grp(st);bk.position.x=1.8;box(.2,-.15,0,.6,.55,.75,dark,bk);
+const heaps=[[.8,-8,1.9],[4,-8.4,2.4],[7.2,-7.6,1.7]].map(([x,z,s])=>{const m=new T.Mesh(new T.ConeGeometry(1,.75,9,2),M('#8f6343',{flatShading:true}));m.position.set(x,0,z);m.userData.s=s;m.castShadow=m.receiveShadow=true;sc.add(m);return m});
+
+// ---- footings
+const pcc=cols0.map(([x,z])=>box(x,-1.54,z,1.56,.1,1.56,M('#c9c5bd'))),matL=[],stL=[];
+cols0.forEach(([x,z])=>{for(let i=-3;i<4;i++){matL.push([[x+i*.19,-1.4,z-.62],[x+i*.19,-1.4,z+.62],.017],[[x-.62,-1.37,z+i*.19],[x+.62,-1.37,z+i*.19],.017])}for(const a of[-.1,.1])for(const b of[-.1,.1])stL.push([[x+a,-1.4,z+b],[x+a,F+.9,z+b],.02]);for(let y=-1.2;y<F+.8;y+=.22)for(const s of[-.11,.11])stL.push([[x-.11,y,z+s],[x+.11,y,z+s],.012],[[x+s,y,z-.11],[x+s,y,z+.11],.012])});
+const mats=bars(matL,steel),starters=bars(stL,M('#7d3f28',{clippingPlanes:[new T.Plane(V(0,-1,0),0)],roughness:.6})),pads=cols0.map(([x,z])=>box(x,-1.29,z,1.3,.4,1.3,conc)),stubs=cols0.map(([x,z])=>box(x,-.55,z,.32,1.1,.32,conc));
+
+// ---- plinth
+const pb=grp();cz.forEach(z=>span(-5,5,.05,F-.03,z-.15,z+.15,conc,pb));cx.forEach(x=>span(x-.15,x+.15,.05,F-.03,-3.5,3.5,conc,pb));
+const base=span(-5.15,5.15,0,F,-3.65,3.65,edge);
+
+// ---- one floor of frame: cages, moulds, props, deck, steel, pour, water
+function Floor(cols,y,x0,x1){const g=grp(),cp=new T.Plane(V(0,-1,0),0),cage=[],yb=y+H-BM,yt=y+H;
+ cols.forEach(([x,z])=>{for(const a of[-.1,0,.1])for(const b of[-.1,.1])cage.push([[x+a,y,z+b],[x+a,yt+.45,z+b],.02]);for(let v=.1;v<H;v+=.24)for(const s of[-.12,.12])cage.push([[x-.12,y+v,z+s],[x+.12,y+v,z+s],.011],[[x+s,y+v,z-.12],[x+s,y+v,z+.12],.011])});
+ const cages=bars(cage,M('#7d3f28',{clippingPlanes:[cp],roughness:.6}),g,true),con=grp(g),mo=grp(g);
+ cols.forEach(([x,z])=>{box(x,y+H/2,z,.3,H,.3,conc,con);const q=grp(mo);q.position.set(x,y,z);box(0,(H-BM)/2,0,.4,H-BM,.4,ply,q);for(const v of[.4,1.2,2,2.6])box(0,v,0,.5,.07,.5,wood,q)});
+ const props=[];for(let x=x0+.7;x<x1-.3;x+=1.25)for(let z=-3;z<3.4;z+=1.2)props.push([[x,0,z],[x,H-BM-.02,z],.035]);const pr=grp(g);pr.position.y=y;bars(props,tube,pr,true);
+ const deck=grp(g);for(let x=x0;x<x1-.1;x+=1.2)for(let z=-3.7;z<3.6;z+=2.48)box(x+.6-.0+Math.min(0,x1-x-1.2)/2,yt-.03,z+1.23,Math.min(1.2,x1-x)-.02,.05,2.45,ply,deck);
+ const beam=grp(g),bmo=grp(g),xs=[...new Set(cols.map(c=>c[0]))];cz.forEach(z=>{span(xs[0]-.15,xs[xs.length-1]+.15,yb,yt,z-.125,z+.125,conc,beam);span(xs[0]-.1,xs[xs.length-1]+.1,yb-.05,yt-.04,z-.18,z+.18,ply,bmo)});xs.forEach(x=>{span(x-.125,x+.125,yb,yt,-3.4,3.4,conc,beam);span(x-.18,x+.18,yb-.05,yt-.04,-3.45,3.45,ply,bmo)});
+ const sl=[];for(let x=.15;x<x1-x0;x+=.27)sl.push([[x,yt+.07,-3.72],[x,yt+.07,3.72],.014]);for(let z=-3.7;z<3.75;z+=.27)sl.push([[.05,yt+.095,z],[x1-x0-.05,yt+.095,z],.014]);const mesh=grp(g);mesh.position.x=x0;bars(sl,steel,mesh);
+ const slab=box(0,yt+SH/2,0,1,SH,7.6,edge,g),wat=span(x0+.1,x1-.1,yt+SH,yt+SH+.04,-3.7,3.7,M('#58b4e0',{transparent:true,opacity:.7,roughness:.05}),g,false);
+ return{set(c1,c2,c3,p1,d1,s1,po,wa,sr){cages.visible=c1>0&&po<1;cp.constant=mix(y,yt+.5,c1);con.visible=c2>=1;
+  mo.visible=c2>0&&c3<1;mo.children.forEach((q,i)=>{const t=ease(seg(c2,i/24,.5+i/24)),o=seg(c3,i/24,.5+i/24);q.position.y=y+(1-t)*4;q.visible=t>0&&o<1;q.scale.set(1+o*.9,1,1+o*.9)});
+  const pk=p1*(1-seg(sr,.4,1));pr.scale.y=vis(pr,pk);const dr=seg(sr,0,.45);deck.visible=bmo.visible=d1>0&&dr<1;bmo.position.y=-dr*2.6;bmo.scale.setScalar(1);if(d1<1)bmo.visible=d1>.1;
+  deck.children.forEach((q,i)=>{const t=ease(seg(d1,i/deck.children.length*.7,i/deck.children.length*.7+.3));q.visible=t>0;q.position.y=yt-.03+(1-t)*2.5-dr*2.6});
+  mesh.scale.x=vis(mesh,s1*(po<1?1:0));beam.visible=po>=.98;slab.scale.x=(x1-x0)*vis(slab,po);slab.position.x=x0+(x1-x0)*po/2;wat.visible=wa>0&&wa<1;wat.material.opacity=.7*Math.min(1,wa*6,(1-wa)*6)}}}
+const F0=Floor(cols0,Y1,-5.3,5.3),F1=Floor(cols1,Y2,-5.3,3.3);
+// stairs
+const stair=(y,m)=>{const g=grp();for(let i=0;i<17;i++)span(-1.9+i*.2,-1.7+i*.2,y+Math.max(0,i*.18-.15),y+(i+1)*.18,-3.2,-2.25,m,g);return g};const stairs=[stair(Y1,conc),stair(Y2,conc)];stairs[1].position.x=-.6;
+
+// ---- concrete pump truck
+const tr=grp();tr.position.set(9.2,0,2.6);box(0,.75,0,2.1,.3,6.6,dark,tr);box(0,1.55,2.6,2.1,1.7,1.4,M('#d8472b'),tr);box(0,1.85,3.32,1.7,.7,.06,M('#33485a',{roughness:.2}),tr);for(const z of[-2.3,-1.2,2.4])for(const x of[-1,1]){const w=add(CYS,rub,tr,x,.5,z,.5,.3,.5);w.rotation.z=PI/2}
+const drum=grp(tr);drum.position.set(0,2.15,-.6);drum.rotation.x=-.12;const dg=new T.LatheGeometry([[.35,-2],[1.1,-.7],[1.15,.5],[.7,1.7],[0,1.75]].map(a=>new T.Vector2(...a)),18),dd=new T.Mesh(dg,M('#eceae6',{flatShading:true}));dd.rotation.x=PI/2;dd.castShadow=true;drum.add(dd);
+const boom=[0,1,2,3].map(()=>add(CY,yl,sc,0,0,0,.09,1,.09)),pipeTo=(m,a,b)=>{m.position.copy(a).lerp(b,.5);const d=b.clone().sub(a);m.scale.y=d.length();m.quaternion.setFromUnitVectors(UP,d.normalize())};
+
+// ---- walls
+const rooms=[{x0:-2.5,x1:5,z0:zB,z1:zF,y:Y1,c:17,o:{f:[[.5,1.6,0,14],[2.2,4.6,5,14],[5.9,6.9,5,14]],r:[[1.4,2.8,5,14],[3.7,5.6,5,14]],l:[[1.2,2.7,5,14],[3.7,4.9,5,14]],b:[[1.3,2.5,7,14],[3.6,4.8,5,14]]},g:{f:[[0,.3],[5.2,5.5],[7.2,7.5]],b:[[0,.3],[5.2,5.5],[7.2,7.5]],l:[[3.1,3.4]],r:[[3.1,3.4]]}},
+{x0:-5,x1:3,z0:zB,z1:zF,y:Y2,c:17,o:{f:[[.7,2.1,5,14],[3.5,6.8,2,14]],r:[[1.4,2.8,0,14],[3.7,5.4,5,14]],l:[[1.2,2.7,5,14],[3.7,4.9,5,14]],b:[[1,2.2,5,14],[4.2,5.6,5,14]]},g:{f:[[0,.3],[2.5,2.8],[7.7,8]],b:[[0,.3],[2.5,2.8],[7.7,8]],l:[[3.1,3.4]],r:[[3.1,3.4]]}},
+{x0:-5,x1:3,z0:zB,z1:zF,y:Y3,c:5,o:{f:[],r:[],l:[],b:[]},g:{f:[],b:[],l:[],r:[]}},
+{x0:-4.6,x1:-1.8,z0:-3.1,z1:-.1,y:Y3,c:14,o:{f:[[.9,1.9,0,12]],r:[[1,1.8,6,11]],l:[],b:[]},g:{f:[],b:[],l:[],r:[]}}];
+const TH=.25,bricks=[],lines=[],ops=[],wl=(a,b)=>lines.push(...a,...b),shells={out:grp(),pnt:grp(),inn:grp()};
+const plM=H_('#9b9790',{clippingPlanes:[CUT,PLY],side:T.FrontSide}),pW=H_('#f3eee4',{clippingPlanes:[CUT,PNT],side:T.FrontSide}),pT=H_('#b4502f',{clippingPlanes:[CUT,PNT],side:T.FrontSide}),inM=H_('#efe9de',{clippingPlanes:[CUT,PLY],side:T.DoubleSide});
+rooms.forEach((r,ri)=>{const nx=r.x1-r.x0,nz=r.z1-r.z0-2*TH,h=r.c*ch,full=ri<2?H:h,S={
+ f:{n:nx,at:(u,v,e)=>[r.x0+u,r.y+v,r.z1-TH/2+e],ry:0,x:1,w:u=>u},b:{n:nx,at:(u,v,e)=>[r.x0+u,r.y+v,r.z0+TH/2-e],ry:0,flip:1,x:1},
+ r:{n:nz,at:(u,v,e)=>[r.x1-TH/2+e,r.y+v,r.z1-TH-u],ry:PI/2},l:{n:nz,at:(u,v,e)=>[r.x0+TH/2-e,r.y+v,r.z0+TH+u],ry:-PI/2}};
+ 'frbl'.split('').forEach((k,ki)=>{const s=S[k];
+  for(let c=0;c<r.c;c++){let sg=[[0,s.n]];const cut=(a0,b0)=>sg=sg.flatMap(([a,b])=>b0<=a||a0>=b?[[a,b]]:[[a,a0],[b0,b]].filter(q=>q[1]-q[0]>.04));
+   r.g[k].forEach(o=>cut(...o));r.o[k].forEach(o=>c>=o[2]&&c<o[3]&&cut(o[0],o[1]));
+   sg.forEach(([a,b])=>{for(let i=Math.floor(a/BL)-1;i<b/BL+1;i++){const o=(i+(c%2)/2)*BL,p=Math.max(a,o),q=Math.min(b,o+BL);if(q-p>.04){const m=(p+q)/2;bricks.push({e:s.at(m,(c+.5)*ch,0),w:q-p,ry:s.ry,k:ri*1000+c+(ki+(k=='b'||k=='l'?1-m/s.n:m/s.n))/4})}}})}
+  // plaster, paint and inner shells
+  const ex_=s.x?.03:TH,mk=(m,off,p,ext,rev)=>{const sh=new T.Shape([[-ext,0],[s.n+ext,0],[s.n+ext,full],[-ext,full]].map(a=>new T.Vector2(...a)));r.o[k].forEach(o=>{const q=[[o[0],o[2]*ch],[o[1],o[2]*ch],[o[1],o[3]*ch],[o[0],o[3]*ch]],t=new T.Path();if(o[2]==0)q.forEach(a=>a[1]=Math.max(a[1],.005));q.forEach((a,i)=>i?t.lineTo(...a):t.moveTo(...a));sh.holes.push(t)});
+   const g=new T.ExtrudeGeometry(sh,{depth:.03,bevelEnabled:false}),q=new T.Mesh(g,m);const A=s.at(0,0,off),B=s.at(1,0,off),ux=V(B[0]-A[0],0,B[2]-A[2]),N=ux.clone().cross(UP);
+   q.matrixAutoUpdate=false;q.matrix.makeBasis(ux,UP,N).setPosition(...A);q.castShadow=false;q.receiveShadow=true;p.add(q);return q};
+  const od=s.at(0,0,1),oo=s.at(0,0,0),oN=V(od[0]-oo[0],0,od[2]-oo[2]),A0=s.at(0,0,0),B0_=s.at(1,0,0),nn=V(B0_[0]-A0[0],0,B0_[2]-A0[2]).cross(UP),same=nn.dot(oN)>0;
+  const outOff=same?TH/2:TH/2+.03,ds=o=>o;
+  if(!(ri==0&&k=='f')){mk(plM,outOff,shells.out,ex_);const m=mk(ri==3||(ri==2&&0)?pT:pW,outOff+.012,shells.pnt,ex_);}
+  if(ri<2&&k!='f')mk(inM,same?-TH/2-.03:-TH/2,shells.inn,0);
+  r.o[k].forEach(o=>{const v0=o[2]*ch,v1=o[3]*ch,q=[[o[0],v0],[o[1],v0],[o[1],v1],[o[0],v1]].map(a=>s.at(a[0],a[1],TH/2));q.forEach((a,i)=>wl(a,q[(i+1)%4]));ops.push({ri,k,s,o,w:o[1]-o[0],h:v1-v0,p:s.at((o[0]+o[1])/2,(v0+v1)/2,.03),L:s.at((o[0]+o[1])/2,v1+ch/2,0),J:s.at((o[0]+o[1])/2,v1+ch*.7,TH/2+.25),ry:s.ry,out:oN,door:o[2]==0&&o[1]-o[0]<1.2,ord:ri*1000+o[3]})})});
+ const c=[[r.x0,r.z0],[r.x1,r.z0],[r.x1,r.z1],[r.x0,r.z1]];c.forEach(([x,z],i)=>{const[a,b]=c[(i+1)%4];wl([x,r.y,z],[a,r.y,b]);wl([x,r.y+full,z],[a,r.y+full,b]);wl([x,r.y,z],[x,r.y+full,z])})});
+for(const m of[plM,pW,pT])m.side=T.DoubleSide;
+bricks.sort((a,b)=>a.k-b.k);const N=bricks.length,real=bricks.map(b=>b.w*ch*TH*500);let acc=0;const cum=real.map(x=>acc+=x),TOT=Math.round(acc/100)*100;
+[[-5,.05],[5,.05]].forEach(([x])=>{wl([x,.05,3.5],[x,Y1,3.5]);wl([x,.05,-3.5],[x,Y1,-3.5])});
+const lg=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(lines,3)),lm=new T.LineBasicMaterial({color:0xffffff,transparent:true,fog:false});const holo=new T.LineSegments(lg,lm);sc.add(holo);
+const cv=document.createElement('canvas');cv.width=128;cv.height=52;{const x=cv.getContext('2d');x.fillStyle='#cfc6ba';x.fillRect(0,0,128,52);x.fillStyle='#b5492b';x.fillRect(4,4,120,44);for(let i=0;i<320;i++){x.fillStyle=rnd()>.5?'rgba(70,20,8,.18)':'rgba(240,170,130,.14)';x.fillRect(4+rnd()*116,4+rnd()*41,1+rnd()*5,1+rnd()*3)}}
+const tx=new T.CanvasTexture(cv);tx.encoding=T.sRGBEncoding;tx.anisotropy=8;
+const im=new T.InstancedMesh(BG,H_('#ffffff',{map:tx}),N);im.castShadow=im.receiveShadow=true;im.frustumCulled=false;sc.add(im);
+const pc=[[-3.4,7.6],[.4,8.4],[4.2,7.8],[7.6,5.4]],pal=grp();pc.forEach(([x,z])=>box(x,.09,z,2.5,.14,2.1,wood,pal));
+bricks.forEach((b,i)=>{const j=N-1-i,q=j%4,n=j/4|0,l=n/48|0,m=n%48,[x,z]=pc[q];b.s=[x-1+(m%6)*.4,.24+l*ch,z-.875+(m/6|0)*.25];b.r=[(rnd()-.5)*4,(rnd()-.5)*6,(rnd()-.5)*4];b.a=1.6+rnd()*2.6;b.t=-1;const c=.72+rnd()*.4;im.setColorAt(i,new T.Color(c,c*(.9+rnd()*.14),c*.95))});
+// lintels, sunshades, frames, glass
+const glass=H_('#7fa9c8',{roughness:.12,metalness:.3,emissive:C('#ffb648'),emissiveIntensity:0,side:T.FrontSide}),fr=H_('#2a2c31',{side:T.FrontSide}),dr=H_('#74442a',{side:T.FrontSide}),shade=H_('#a9a6a0');
+ops.forEach(o=>{o.at=bricks.filter(b=>b.k<o.ord).length/N;const li=grp();li.rotation.y=o.ry;li.position.set(...o.L);box(0,0,0,o.w+.3,ch,TH+.015,conc,li);o.li=li;
+ if(!o.door&&o.ri<2){const c=grp();c.position.set(...o.J);c.rotation.y=o.ry;box(0,0,0,o.w+.5,.09,.5,shade,c);o.sh=c}
+ const g=grp();g.position.set(...o.p);g.rotation.y=o.ry;const t=.07;box(0,0,0,o.w,o.h,.04,o.door?dr:glass,g,false);for(const s of[-1,1]){box(s*(o.w-t)/2,0,0,t,o.h,.16,fr,g,false);box(0,s*(o.h-t)/2,0,o.w,t,.16,fr,g,false)}if(o.door)box(o.w*.36,0,0,.05,.35,.16,tube,g,false);else for(let i=1,n=Math.max(2,Math.round(o.w/.8));i<n;i++)box(-o.w/2+i*o.w/n,0,0,.05,o.h,.1,fr,g,false);o.g=g});
+const hs=span(-4.85,-1.55,Y3+14*ch,Y3+14*ch+.15,-3.35,.15,edge);
+// scaffold
+const scf=grp(),sp=[];for(let x=-5.6;x<=5.7;x+=1.86)for(const z of[4.35,5.25])sp.push([[x,0,z],[x,8.6,z],.035]);for(const y of[2,4,6,8])for(const z of[4.35,5.25])sp.push([[-5.8,y,z],[5.8,y,z],.028]);for(let i=0;i<6;i++)sp.push([[-5.6+i*1.86,2*(i%4),5.27],[-3.74+i*1.86,2*(i%4)+2,5.27],.025]);bars(sp,tube,scf,true);for(const y of[2.05,4.05,6.05])box(0,y,4.8,11.4,.05,.8,wood,scf);
+
+// ---- pipes and wiring, seen through the walls
+const pm_=c=>new T.MeshBasicMaterial({color:C(c),depthTest:false,transparent:true,clippingPlanes:[PIP],fog:false}),pw=pm_('#2b8cff'),pg=pm_('#5c646c'),pe=pm_('#ff9d1f'),pip=grp();
+const poly=(m,r,...pts)=>{const l=[];for(let i=1;i<pts.length;i++)l.push([pts[i-1],pts[i],r]);const b=bars(l,m,pip);b.renderOrder=9};const zz=3.4;
+const Yt=Y3+14*ch+.3;poly(pw,.05,[-3.2,0,-3],[-3.2,Yt,-3]);for(const y of[Y1+.5,Y2+.5]){poly(pw,.04,[-3.2,y,-3],[4.6,y,-3]);for(const x of[-1.4,1.2,3.4])poly(pw,.035,[x,y,-3],[x,y+.7,-3])}
+for(const x of[-4.4,2.4])poly(pg,.075,[x,0,-3.2],[x,Y3+.2,-3.2]);poly(pg,.075,[-4.4,.2,-3.2],[6.4,.05,-3.2]);
+poly(pe,.03,[-1.2,Y1+1.4,zz],[-1.2,Y3-.4,zz]);for(const y of[Y1,Y2]){const a=y==Y1?-2.2:-4.7,b=y==Y1?4.7:2.7;poly(pe,.03,[a,y+2.6,zz],[b,y+2.6,zz]);for(let x=a+.3;x<b;x+=1.25)poly(pe,.026,[x,y+2.6,zz],[x,y+(x*7%2>0?1.2:.4),zz]);poly(pe,.026,[0,y+2.75,zz],[0,y+2.75,-2],[2,y+2.75,-2])}
+const tank=grp();add(CYS,M('#1f2226',{roughness:.6}),tank,-3.2,Yt+.55,-1.6,.75,1.1,.75);add(CYS,M('#1f2226'),tank,-3.2,Yt+1.15,-1.6,.35,.15,.35);span(-4,-2.4,Yt-.15,Yt,-2.4,-.8,conc,tank);
+
+// ---- interior
+const IN=(c,o)=>H_(c,o),part=grp(),pm2=IN('#efe9de');span(1.3,1.42,Y1,Y1+H,-3.25,1.2,pm2,part);span(1.3,1.42,Y1+2.2,Y1+H,1.2,3.2,pm2,part);span(-.7,-.58,Y2,Y2+H,-3.25,1.2,pm2,part);span(-.7,-.58,Y2+2.2,Y2+H,1.2,3.2,pm2,part);
+const tl=[];const til=(x0,x1,y,o)=>{const n=Math.round((x1-x0)/.6),w=(x1-x0)/n;for(let i=0;i<n;i++)for(let j=0;j<11;j++)tl.push([x0+w*(i+.5),y+.03,-3.2+.582*(j+.5),w,(i+j/12)/n*.5+o])};til(-2.25,4.75,Y1,0);til(-4.75,2.75,Y2,.3);
+const tiM=new T.InstancedMesh(BG,IN('#ffffff',{roughness:.25}),tl.length);tiM.receiveShadow=true;tiM.frustumCulled=false;sc.add(tiM);tl.forEach((t,i)=>{const c=.8+rnd()*.12;tiM.setColorAt(i,new T.Color(c,c*.94,c*.85))});
+const chan=[],cpan=grp(),cgl=grp(),lampM=IN('#fff3d6',{emissive:C('#ffd892'),emissiveIntensity:1.3});[[-2.1,1.2,Y1],[1.55,4.65,Y1],[-4.6,-.8,Y2],[-.45,2.65,Y2]].forEach(([a,b,y])=>{const v=y+H-.32;for(let x=a+.2;x<b;x+=.5)chan.push([[x,v+.06,-3.1],[x,v+.06,3.1],.02]);for(let z=-3;z<3.1;z+=.9)chan.push([[a+.1,v+.1,z],[b-.1,v+.1,z],.02],[[(a+b)/2,v+.1,z],[(a+b)/2,y+H,z],.014]);
+ const n=3,w=(b-a-.7)/n;for(let i=0;i<n;i++)for(let j=0;j<3;j++)box(a+.35+w*(i+.5),v,-2.7+1.72*(j+.5),w-.02,.05,1.7,pm2,cpan,false);span(a+.2,b-.2,v+.03,v+.06,-2.85,-2.75,lampM,cgl,false);span(a+.2,b-.2,v+.03,v+.06,2.05,2.12,lampM,cgl,false);for(let i=0;i<3;i++)add(CYS,lampM,cgl,a+.35+w*(i+.5),v-.03,.6,.09,.02,.09,false)});
+const chans=bars(chan,H_('#aab3ba',{metalness:.6,roughness:.4}));
+const fu=grp(),so=IN('#2c5aa8'),wd=IN('#8a5a36'),lt=IN('#e6dccb'),gr=IN('#4d8a4e');
+span(-1.9,.3,Y1+.05,Y1+.45,-1.9,-1,so,fu);span(-1.9,.3,Y1+.45,Y1+.95,-2.1,-1.85,so,fu);span(-1.4,-.2,Y1+.05,Y1+.35,-.2,.5,wd,fu);span(-2,.6,Y1+.04,Y1+.06,-1.2,1.2,lt,fu);
+span(1.6,4.6,Y1+.05,Y1+.9,-3.2,-2.6,lt,fu);span(1.6,4.6,Y1+.9,Y1+.95,-3.2,-2.55,IN('#33343a'),fu);span(1.7,2.9,Y1+1.6,Y1+2.3,-3.2,-2.85,wd,fu);span(2.3,4.1,Y1+.75,Y1+.82,-.7,.4,wd,fu);for(const x of[2.4,4])for(const z of[-.6,.3])span(x-.04,x+.04,Y1,Y1+.75,z-.04,z+.04,wd,fu);for(const x of[2.7,3.6]){span(x-.2,x+.2,Y1+.05,Y1+.5,.65,1.05,so,fu);span(x-.2,x+.2,Y1+.5,Y1+1,1,1.05,so,fu)}
+const bed=(x,y,c)=>{span(x-.9,x+.9,y+.05,y+.35,-3.1,-1,wd,fu);span(x-.85,x+.85,y+.35,y+.6,-3.05,-1,lt,fu);span(x-.87,x+.87,y+.45,y+.64,-2.2,-.98,c,fu);span(x-.95,x+.95,y+.05,y+1.2,-3.2,-3.1,wd,fu)};bed(-2.9,Y2,so);bed(1.2,Y2,IN('#b4502f'));span(-1.4,-.75,Y2+.05,Y2+2.2,-3.1,-1.6,wd,fu);
+// section caps
+const cap=grp(),ck=M('#2b2b30',{side:T.DoubleSide}),cp_=(x0,x1,y0,y1)=>span(x0,x1,y0,y1,-.012,.012,ck,cap,false);cp_(-5.15,5.15,.03,F);cp_(-5.3,5.3,Y2-SH,Y2);cp_(-5.3,3.3,Y3-SH,Y3);cp_(-2.5,-2.25,Y1,Y2-SH);cp_(4.75,5,Y1,Y2-SH);cp_(-5,-4.75,Y2,Y3-SH);cp_(2.75,3,Y2,Y3-SH);cp_(-5,-4.75,Y3,Y3+5*ch);cp_(2.75,3,Y3,Y3+5*ch);
+const room=new T.PointLight(C('#fff0d0'),0,9,1.4);room.position.set(-1,Y1+2.2,3.4);sc.add(room);const room2=room.clone();room2.position.set(-.8,Y2+2.2,3.4);sc.add(room2);
+
+// ---- finish: rails, wall, planting, car
+const fin=grp(),rg=M('#c3deee',{transparent:true,opacity:.42,roughness:.08});box(4.15,Y2+.5,3.7,2.2,.95,.04,rg,fin,false);box(4.15,Y2+.5,-3.7,2.2,.95,.04,rg,fin,false);box(5.2,Y2+.5,0,.04,.95,7.4,rg,fin,false);box(4.15,Y2+1,3.7,2.3,.06,.09,dark,fin);box(5.2,Y2+1,0,.09,.06,7.5,dark,fin);
+const cw=grp(),cwM=M('#f3eee4'),cwT=M('#b4502f');for(const[a,b]of[[-7,-5.6],[-1.8,7]]){span(a,b,0,1,7.4,7.6,cwM,cw);span(a-.05,b+.05,1,1.1,7.35,7.65,cwT,cw)}span(-7.1,-6.9,0,1,-5.6,7.6,cwM,cw);span(6.9,7.1,0,1,-5.6,7.6,cwM,cw);for(let x=-5.5;x<-1.8;x+=.22)span(x,x+.06,.1,1.25,7.47,7.53,dark,cw,false);
+const lf=[M('#478a4d',{flatShading:true}),M('#33713f',{flatShading:true})],trees=[[-8.8,3.5,1.2],[-9.5,-5,1.7],[9.4,-4.6,1.6],[9.3,5.4,1],[6.1,5.2,.5],[-6.2,-4.8,.7],[13.5,-1,1.4],[-14.5,1,1.5],[3.4,6.3,.45],[.6,6.3,.4]].map(([x,z,s],i)=>{const g=grp();g.position.set(x,0,z);g.userData.s=s;box(0,.9,0,.2,1.8,.2,wd,g);[[0,2.6,0,1.1],[.6,2.1,.3,.8],[-.55,2.2,-.3,.85],[.1,2.2,-.6,.75],[0,3.2,.1,.75]].forEach(([a,b,c,r])=>{const m=new T.Mesh(new T.IcosahedronGeometry(r,1),lf[i%2]);m.position.set(a,b,c);m.rotation.set(a*5,b*3,c*7);m.castShadow=true;g.add(m)});return g});
+const car=grp();car.position.set(-3.75,0,.6);car.position.y=F;{const cs=new T.Shape();[[-1.9,.35],[1.85,.35],[1.95,.75],[1.05,.95],[.5,1.45],[-1.1,1.5],[-1.75,1],[-1.95,.9]].forEach((a,i)=>i?cs.lineTo(...a):cs.moveTo(...a));const m=new T.Mesh(new T.ExtrudeGeometry(cs,{depth:1.5,bevelSize:.06,bevelThickness:.08,bevelSegments:2}),M('#d8dade',{roughness:.3,metalness:.4}));m.rotation.y=-PI/2;m.position.set(.75,0,0);m.castShadow=true;car.add(m);box(0,1.2,.62,1.3,.36,.55,dark,car,false).rotation.x=-.55;for(const z of[-1.2,1.2])for(const x of[-.75,.75]){const w=add(CYS,rub,car,x,.33,z,.33,.2,.33);w.rotation.z=PI/2}}
+const lamp=new T.PointLight(C('#ffb45a'),0,15,1.6);lamp.position.set(-1.4,3,5.6);sc.add(lamp);
+
+// ---- timeline
+const WT=[.9,.9,1,.9,1,1,1.1,1.5,1.9,.9,1.1,1.4,1.1,.9],SW=WT.reduce((a,b)=>a+b),ST=[0];WT.forEach(w=>ST.push(ST[ST.length-1]+w/SW));
+const key=(p,ks)=>{for(let i=1;i<ks.length;i++)if(p<=ks[i][0]){const[a,x]=ks[i-1],[b,y]=ks[i];return x.clone().lerp(y,io(seg(p,a,b)))}return ks[ks.length-1][1].clone()};
+const K=[[.5,.5,.92,0,.5,.5],[.35,.6,.9,0,0,-1],[.45,.98,.66,.4,-.8,.2],[.5,.72,.78,0,0,0],[.34,.3,.72,0,1.8,0],[.12,.2,.74,0,2.1,0],[-.2,.42,.86,.6,2.6,0],[-.45,.3,.95,0,3.6,0],[.42,.26,1.02,.4,3.4,1],[.3,.24,.92,0,4,0],[-.35,.22,.94,0,3.9,0],[-.12,.17,.92,0,3.8,0],[.1,.1,.8,0,3.8,0],[.38,.17,.98,0,3.8,0],[.46,.16,.96,0,3.6,0]];
+const skT=[[0,'#4f97d6'],[.93,'#5a97cf'],[1,'#142253']].map(k=>[k[0],C(k[1])]),skH=[[0,'#cfe4f2'],[.93,'#dfe3e6'],[1,'#5d5f92']].map(k=>[k[0],C(k[1])]),css=c=>'#'+c.convertLinearToSRGB().getHexString();
+const day=window.DAYS,shr=window.SHARE,HERO=.045;let vw=1,vh=1,phone=false,lastHud='';
+function pose(p){
+ const b=still?1:p<.006?1:p<HERO?1-io(seg(p,.006,HERO)):seg(p,HERO,.992),hero=!still&&p<HERO*.75;
+ let si=0;while(si<13&&b>=ST[si+1])si++;const L=(i,a=0,z=1)=>seg((b-ST[i])/(ST[i+1]-ST[i]),a,z),E=(...a)=>ease(L(...a));
+ // ground works
+ const clr=L(0,0,.35);patch.visible=clr>0;patch.scale.setScalar(Math.max(clr,.01));weeds.forEach((w,i)=>w.visible=L(0,0,.35)<i/26*.8+.1);
+ pegs.visible=clr>.3&&L(2,0,.2)<1;pegs.scale.y=Math.max(.01,E(0,.35,.6));mark.visible=L(0,.6,1)>0&&L(1,.7,1)<1;mark.scale.x=Math.max(.01,L(0,.6,1));
+ const fill=L(3,0,.4);pits.forEach(([w,f],i)=>{const d=io(L(1,.05+i*.055,.25+i*.055)),top=mix(-1.6*d,0,fill)-.004;f.scale.y=Math.max(.001,1.62+top);f.position.y=-1.62+(1.62+top)/2;f.visible=b>0;w.visible=d>0&&fill<1});
+ const ei=E(1,0,.08),eo=L(1,.93,1);ex.visible=ei>0&&L(2,0,.2)<1;ex.position.x=-2.8-(1-ei)*14-L(2,0,.2)*16;const sw=Math.sin(b*420);cab.rotation.y=.1+sw*.55;bm.rotation.z=.55+Math.sin(b*420+1)*.12;st.rotation.z=-1.5+Math.cos(b*420)*.35;bk.rotation.z=-.4+Math.cos(b*420)*.5;
+ heaps.forEach((h,i)=>{const s=h.userData.s*L(1,.1+i*.25,.45+i*.25)*(1-fill);h.scale.set(vis(h,s),s*.9+.001,Math.max(s,.001));h.position.y=s*.33});
+ // footings
+ pcc.forEach((m,i)=>m.visible=L(2,.02+i*.012,.04+i*.012)>0&&fill<1);mats.visible=L(2,.2,.3)>0&&L(2,.62,.9)<1;mats.scale.y=1;mats.position.y=(1-E(2,.2,.34))*3;starters.visible=L(2,.32,.6)>0&&L(4,0,.35)<1;starters.material.clippingPlanes[0].constant=mix(-1.5,F+1,L(2,.32,.6));
+ pads.forEach((m,i)=>{const t=E(2,.6+i*.02,.75+i*.02);m.scale.y=.4*vis(m,t*(fill<1));m.position.y=-1.49+.2*t});stubs.forEach((m,i)=>{const t=E(2,.8+i*.01,.92+i*.007);m.scale.y=1.2*vis(m,t*(b<ST[5]));m.position.y=-1.1+.6*t});
+ const pl=E(3,.4,.65),sl=E(3,.65,1);pb.scale.y=vis(pb,pl*(sl<1));base.scale.y=F*vis(base,sl);base.position.y=F*sl/2;
+ // frame
+ F0.set(L(4,0,.35),L(4,.33,.6),L(4,.74,1),L(5,0,.3),L(5,.22,.52),L(5,.5,.9),L(6,.04,.46),L(6,.5,.8),L(6,.8,1));
+ F1.set(L(7,0,.16),L(7,.14,.26),L(7,.3,.4),L(7,.36,.46),L(7,.42,.54),L(7,.52,.64),L(7,.66,.82),L(7,.84,.92),L(7,.91,1));
+ stairs[0].visible=L(6,.46,.47)>0;stairs[1].visible=L(7,.82,.83)>0;
+ const po=b<ST[7]?L(6,.04,.46):L(7,.66,.82),tk=b<ST[7]?Math.min(E(5,.9,1),1-L(6,.5,.62)):Math.min(E(7,.56,.66),1-L(7,.83,.9));tr.visible=tk>0;tr.position.z=2.6+(1-tk)*16;dd.rotation.y=b*260;const bo=tk>=1&&po>0&&po<1;boom.forEach(m=>m.visible=bo);
+ if(bo){const y=b<ST[7]?Y2:Y3,w=b<ST[7]?10.6:8.6,q=[V(9.2,2.2,4.6),V(8.6,y+5.4,3),V(-5.3+w*po+1.4,y+4.4,Math.sin(po*40)*2.4),V(-5.3+w*po,y+2.6,Math.sin(po*40)*3),V(-5.3+w*po,y+.1,Math.sin(po*40)*3)];boom.forEach((m,i)=>pipeTo(m,q[i],q[i+1]))}
+ // walls
+ const pa=E(7,.9,1),q=L(8,.02,.93);im.visible=pal.visible=pa>0;pal.visible=pa>0&&q<1;pal.position.y=(1-pa)*6;im.position.y=(1-pa)*6;let dn=0,chg=false;
+ for(let i=0;i<N;i++){const B=bricks[i],t=seg(q,i/N*.94,i/N*.94+.06);if(t>=1)dn++;if(t===B.t)continue;B.t=t;chg=true;const e=io(t),u=1-e,w=Math.sin(PI*e);O.position.set(B.s[0]*u+B.e[0]*e,B.s[1]*u+B.e[1]*e+w*B.a,B.s[2]*u+B.e[2]*e);O.rotation.set(B.r[0]*w,B.ry*e+B.r[1]*w,B.r[2]*w);O.scale.set(BL*u+B.w*e,ch,TH);O.updateMatrix();im.setMatrixAt(i,O.matrix)}
+ if(chg)im.instanceMatrix.needsUpdate=true;
+ const wi=L(12,0,.45);ops.forEach((o,i)=>{const t=ease(seg(q,o.at*.94+.05,o.at*.94+.08));o.li.visible=t>0;o.li.position.y=o.L[1]+(1-t)*2;if(o.sh)o.sh.visible=q>o.at*.94+.12||q>=1;const k=ease(seg(wi,i/ops.length*.7,i/ops.length*.7+.3)),z=1-k;o.g.visible=k>0;o.g.position.set(o.p[0]+o.out.x*z*2.5,o.p[1],o.p[2]+o.out.z*z*2.5)});
+ const h1=E(8,.92,1);hs.visible=h1>0;hs.position.y=Y3+14*ch+.075+(1-h1)*5;
+ const sf=Math.min(E(8,.4,.55),1-L(11,0,.08)),sf2=Math.min(E(12,.42,.5),1-L(12,.93,1));scf.scale.y=vis(scf,Math.max(sf,sf2));
+ // services, plaster, interior, paint
+ const pq=L(9,.12,.75);pip.visible=pq>0&&L(10,0,.15)<1;PIP.constant=mix(0,Yt+.5,pq);[pw,pg,pe].forEach(m=>m.opacity=1-L(10,0,.15));const tk2=E(9,.6,.8);tank.visible=tk2>0;tank.position.y=(1-tk2)*6;
+ const pq2=L(10,.12,.92);shells.out.visible=shells.inn.visible=pq2>0;PLY.constant=mix(0,Y3+2.6,pq2);part.visible=L(8,.6,.61)>0;
+ const cu=io(L(11,.02,.16))*(1-io(L(11,.92,1)));CUT.constant=mix(5.2,2.2,cu);if(cu==0)CUT.constant=40;cap.visible=cu>.45;cap.position.z=CUT.constant-.01;
+ const tq=L(11,.14,.42);tiM.visible=tq>0;if(tq>0||tiM.userData.q!==tq){tiM.userData.q=tq;tl.forEach(([x,y,z,w,o],i)=>{const t=ease(seg(tq,o,o+.18));O.position.set(x,y+(1-t)*.9,z);O.rotation.set(0,0,0);O.scale.set(t>0?w-.012:0,t>0?.05:0,t>0?.57:0);O.updateMatrix();tiM.setMatrixAt(i,O.matrix)});tiM.instanceMatrix.needsUpdate=true}
+ chans.visible=L(11,.42,.44)>0;chans.position.y=(1-E(11,.42,.55))*-.8;cpan.visible=L(11,.56,.57)>0;cpan.children.forEach((m,i)=>{const t=E(11,.56+i*.004,.62+i*.004);m.scale.y=.05*vis(m,t)});cgl.visible=L(11,.74,.75)>0;fu.visible=L(11,.76,.77)>0;fu.children.forEach((m,i)=>m.visible=L(11,.76,.88)>i/fu.children.length);
+ const rl=L(11,.72,.8);room.intensity=cu*(.35+rl*.55);room2.intensity=room.intensity;
+ const pn=L(12,.52,.92);shells.pnt.visible=pn>0;PNT.constant=mix(-5.4,5.4,pn);edge.color.copy(C('#a9a6a0')).lerp(C('#fbf9f5'),L(12,.5,.8));shade.color.copy(edge.color);
+ const fe=E(12,.9,1);fin.visible=fe>0;fin.scale.y=fe;fin.position.y=Y2*(1-fe);const ce=E(13,0,.3);cw.scale.y=vis(cw,ce);trees.forEach((g,i)=>g.scale.setScalar(g.userData.s*vis(g,E(13,.1+i*.03,.35+i*.03))));const ca=E(13,.4,.62);car.visible=ca>0;car.position.z=.4+(1-ca)*11;car.position.y=mix(0,F,seg(ca,.6,.9));
+ pm.color.copy(C(soilC)).lerp(C('#b9ada0'),L(13,0,.35));gm.color.copy(C('#77854c')).lerp(C('#5c8a48'),L(13,0,.4));
+ lm.opacity=still?0:E(0,.55,1)*mix(1,.45,L(1,0,.3))*(1-L(8,0,.5));holo.visible=lm.opacity>.01;
+ // light
+ const n=L(13,.55,1);glass.emissiveIntensity=n*1.2;lamp.intensity=n*2;sun.intensity=1.08-.68*n;hemi.intensity=.62-.16*n;const hc=key(b,skH),hz=css(hc);stage.style.background=`linear-gradient(${css(key(b,skT))},${hz} 26%)`;sc.fog.color.set(hz);
+ // camera
+ let k0=K[si],k1=K[si+1],kt=io(L(si));const k=k0.map((v,i)=>mix(v,k1[i],kt));if(si==11){const z=io(L(11,0,.2)),z2=io(L(11,.88,1));const m=[0,.1,phone?.7:.66,0,3.75,0];k.forEach((v,i)=>k[i]=mix(mix(K[11][i],m[i],z),K[12][i],z2))}
+ const az=k[0]+(hero?.1:0),el=k[1],hf=Math.tan(cam.fov*PI/360),need=phone?16.5:19,d=Math.max(need/(2*hf*(vw/vh)*(phone?1:.66)),13/(2*hf*(phone?.5:.82)))*k[2];
+ cam.position.set(k[3]+Math.sin(az)*Math.cos(el)*d,k[4]+Math.sin(el)*d,k[5]+Math.cos(az)*Math.cos(el)*d);cam.lookAt(k[3],k[4],k[5]);sc.fog.near=d+14;sc.fog.far=d+62;
+ // read-outs
+ const lp=L(si),D=hero?0:Math.round(mix(day[si],day[si+1],lp)),share=hero?0:mix(shr.slice(0,si).reduce((a,x)=>a+x,0),shr.slice(0,si+1).reduce((a,x)=>a+x,0),lp),br=dn?dn==N?TOT:Math.round(cum[dn-1]/10)*10:0,hud=[D,share.toFixed(1),br,hero,si,Math.floor(lp*3)].join();
+ if(hud!==lastHud){lastHud=hud;$('hd').textContent=D;$('hc').textContent=window.INR(share/100*window.HOUSE*window.RATE);$('hb').textContent=br.toLocaleString('en-IN');$('bar').style.width=(hero?0:b*100)+'%';
+  if(!still){$('hud').classList.toggle('off',hero);caps.forEach((e,i)=>{const on=hero?i==0:i==si+1;e.classList.toggle('on',on);e.inert=!on;if(on&&i)[...e.querySelectorAll('li')].forEach((l,j)=>{const c=Math.min(2,Math.floor(lp*3));l.className=j<c?'done':j==c?'now':''})})}}
+ gl.render(sc,cam)}
+const target=()=>{const r=$('build').getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))};
+let cur=still?1:target(),run=false;
+const size=()=>{const w=stage.clientWidth,h=still?Math.min(innerHeight*.74,620):stage.clientHeight;if(!w||!h||w==vw&&h==vh)return;vw=w;vh=h;phone=w<=760;gl.setPixelRatio(Math.min(devicePixelRatio||1,phone?1.6:2));gl.setSize(w,h,false);cam.aspect=w/h;if(still)cam.clearViewOffset();else phone?cam.setViewOffset(w,h,0,h*.2,w,h):cam.setViewOffset(w,h,-w*.19,0,w,h);cam.updateProjectionMatrix();pose(cur)};
+const tick=()=>{const t=target(),d=t-cur;cur=Math.abs(d)<.0002||window.JUMP?t:cur+d*.13;pose(cur);if(cur!==t)requestAnimationFrame(tick);else run=false};
+if(!still)addEventListener('scroll',()=>{if(!run){run=true;requestAnimationFrame(tick)}},{passive:true});
+const ro=new ResizeObserver(size);ro.observe(stage);size();
+}}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
