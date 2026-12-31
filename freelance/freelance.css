@@ -148,3 +148,5 @@ form.card ::placeholder { color: #66756e; opacity: 1; }
 @keyframes flood { from { clip-path: circle(0 at var(--x, 50%) -20px); } to { clip-path: circle(1600px at var(--x, 50%) -20px); } }
 @keyframes stay { from, to { visibility: visible; } }
 @keyframes rise { from { transform: translateY(70px); } }
+
+.t-text .t-second { margin-top: 0; }

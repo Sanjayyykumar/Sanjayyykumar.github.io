@@ -21,11 +21,11 @@
   var tick = function () { clock.textContent = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' }); };
   tick(); setInterval(tick, 20000);
 
-  // Sample picker. Without JavaScript all ten are simply listed.
+  // Sample picker. Without JavaScript they are all simply listed.
   var stage = $('.t-stage');
   stage.classList.add('one');
   // Each panel plays a short clip of the sample working; the colour spreads from the button that was pressed.
-  all('.t-panel').forEach(function (p) {
+  all('.t-panel:not([data-still])').forEach(function (p) {
     var id = p.id.slice(2), shots = p.querySelectorAll('.t-shot img');
     Reel.add(shots.length > 1 ? shots[1] : shots[0], '../templates/clips/' + id + '.mp4');
   });

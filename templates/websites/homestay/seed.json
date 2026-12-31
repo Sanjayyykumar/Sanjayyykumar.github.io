@@ -1,0 +1,16 @@
+{"rooms":[
+{"id":"pepper","name":"Pepper room","sleeps":2,"weekday":3200,"weekend":3800},
+{"id":"cardamom","name":"Cardamom room","sleeps":2,"weekday":3200,"weekend":3800},
+{"id":"jackfruit","name":"Jackfruit room","sleeps":3,"weekday":3900,"weekend":4600},
+{"id":"attic","name":"The attic","sleeps":4,"weekday":4800,"weekend":5700},
+{"id":"cottage","name":"Coffee store cottage","sleeps":4,"weekday":5600,"weekend":6800}],
+"bookings":[
+{"room":"pepper","start":-2,"nights":2,"guests":2,"name":"Meera Joshi","phone":"9000000001","paid":"full","source":"site","arrived":true},
+{"room":"attic","start":-1,"nights":3,"guests":4,"name":"Farhan Ali","phone":"9000000002","paid":"advance","source":"site","arrived":true},
+{"room":"cardamom","start":0,"nights":2,"guests":2,"name":"Lakshmi Nair","phone":"9000000003","paid":"advance","source":"site"},
+{"room":"cottage","start":0,"nights":3,"guests":3,"name":"Thomas Kurian","phone":"9000000004","paid":"full","source":"phone"},
+{"room":"jackfruit","start":2,"nights":2,"guests":3,"name":"Divya Shetty","phone":"9000000005","paid":"full","source":"site"},
+{"room":"pepper","start":3,"nights":4,"guests":2,"name":"Arjun Rao","phone":"9000000006","paid":"advance","source":"site"},
+{"room":"attic","start":5,"nights":2,"guests":4,"name":"Kavya Menon","phone":"9000000007","paid":"advance","source":"phone"},
+{"room":"cardamom","start":8,"nights":3,"guests":1,"name":"Neil D'Souza","phone":"9000000008","paid":"full","source":"site"},
+{"room":"jackfruit","start":7,"nights":2,"guests":0,"name":"Repainting","phone":"","block":true}]}
