@@ -150,3 +150,6 @@ form.card ::placeholder { color: #66756e; opacity: 1; }
 @keyframes rise { from { transform: translateY(70px); } }
 
 .t-text .t-second { margin-top: 0; }
+
+/* launch check */
+.t-solo { margin-top: 32px; }

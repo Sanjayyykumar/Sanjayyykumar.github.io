@@ -1,0 +1,1 @@
+import{c as o}from"./index-RwNhIWQW.js";const r=o(window.location.origin,"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6ImxvY2FsIiwiaWF0IjoxNzY3MjI1NjAwfQ.Rnp-frakEM7gDyiZjYb4fRXIwVMWBydwmrLq253XBYc");async function a(i,I){try{await r.rpc("log_error",{page:i,message:I})}catch{}}export{a as report,r as supabase};
