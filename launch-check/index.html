@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Launch check live demo | Sanjay Kumar S</title>
+<meta name="description" content="Try seven real attacks on a practice booking app, then run them again on the fixed version.">
+<link rel="canonical" href="https://sanjay-kumar-s.netlify.app/launch-check/">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#eef1f3);--soft:light-dark(#4b5761,#a9b4bd);--line:light-dark(#d9dee2,#2c343b);--bad:light-dark(#b3261e,#ff9b8f);--ok:light-dark(#0d6b46,#6fd3a7)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif}[hidden]{display:none!important}
+button{font:600 15px Manrope,system-ui;min-height:44px;padding:8px 16px;border-radius:8px;border:1.5px solid var(--ink);background:none;color:var(--ink);cursor:pointer}button:focus-visible{outline:3px solid #ffd84a;outline-offset:2px}button:disabled{opacity:.45;cursor:default}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:10px;overflow:hidden}.seg button{border:0;border-radius:0;min-height:46px}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>.top{padding:26px max(4vw,16px) 18px;max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}h1{font-size:clamp(30px,4.4vw,46px);line-height:1.06;letter-spacing:-.035em;margin:0 0 8px;text-wrap:balance}.top p{margin:0;color:var(--soft);max-width:60ch}</style>
+<style>.home{max-width:1240px;margin:auto;padding:16px max(4vw,16px) 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 24px}.home a,.next a{color:inherit;font-weight:600;padding:8px 0}.next{background:#ffd84a;color:#101418}.next div{max-width:1240px;margin:auto;padding:34px max(4vw,16px);display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}.next h2{font-size:28px;line-height:1.15;letter-spacing:-.03em;margin:0;max-width:22em}</style>
+<nav class="home"><a href="../freelance/#launch-check">Back to Sanjay's freelance page</a><a href="report/">Read the sample report</a></nav>
+<header class="top"><div><h1>Break this app. Then try the fixed one.</h1><p>Lessonloft sells piano lessons. Both versions look the same. Only one is safe to launch.</p></div>
+<div class="seg" role="group" aria-label="App version"><button id="v-before" aria-pressed="true">Before the check</button><button id="v-after" aria-pressed="false">After the fixes</button></div></header>
+<style>.main{max-width:1240px;margin:auto;padding:0 max(4vw,16px) 40px;display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:40px;align-items:start}.tabs{display:none}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.bar button{padding:8px 12px}.bar [aria-pressed=true]{background:#ffd84a;color:#101418;border-color:#101418}
+.phone{position:relative;border:2px solid var(--ink);border-radius:22px;overflow:hidden;height:min(720px,82vh);background:#fff}.phone iframe{border:0;width:100%;height:100%;display:block}
+#load{position:absolute;inset:0;background:#ffd84a;color:#101418;display:grid;align-content:center;gap:10px;padding:32px}#load b{font-size:44px;letter-spacing:-.03em;line-height:1}#load i{display:block;height:8px;background:#101418;width:0;border-radius:2px}
+.list{border-top:1.5px solid var(--ink)}.row{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}.row h3{font-size:17px;line-height:1.3;margin:0}.row p{margin:0;grid-column:1/-1;font-weight:600}.row .got{color:var(--bad)}.row .held{color:var(--ok)}details{grid-column:1/-1;color:var(--soft);font-size:15px}summary{cursor:pointer;min-height:32px}pre{margin:4px 0;padding:14px;background:var(--ink);color:var(--bg);border-radius:8px;font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto}
+.score{background:#ffd84a;color:#101418;border-radius:8px;padding:18px 22px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}.score b{font-size:26px;letter-spacing:-.03em;line-height:1.15}.score button{color:#101418;border-color:#101418}.note{color:var(--soft);font-size:15px;max-width:68ch}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr);gap:0}.tabs{display:flex;margin-bottom:14px;width:100%}.tabs button{flex:1}.main[data-tab=app] #attacks,.main[data-tab=attacks] #app{position:absolute;left:-200vw;visibility:hidden}.main{position:relative;overflow-x:clip}.phone{height:min(640px,76vh)}}</style>
+<main class="main" data-tab="app"><div class="seg tabs" role="group" aria-label="View"><button id="t-app" aria-pressed="true">Use the app</button><button id="t-attacks" aria-pressed="false">Attack it</button></div>
+<section id="app"><div class="bar"><button data-who="visitor" aria-pressed="true">Visitor</button><button data-who="ana" aria-pressed="false">Student</button><button data-who="owner" aria-pressed="false">Owner</button><button id="reset">Reset demo</button></div>
+<div class="phone"><iframe id="frame" title="Lessonloft app"></iframe><div id="load"><b id="pct">0%</b><i id="fill"></i><span id="loadmsg">Starting a real PostgreSQL database in your browser</span></div></div></section>
+<section id="attacks"><div class="score"><b id="score" aria-live="polite">No attacks run yet</b><button id="all">Run all 7</button></div><div class="list" id="list"></div>
+<p class="note">Practice app by Sanjay Kumar S, with invented people and test payments. The database rules, server code and tests are the real ones from the project. They run inside this page, so you cannot harm anything.</p></section></main>
+<aside class="next"><div><h2>Want to know what a stranger could do in your app?</h2><a href="../freelance/#start">Ask Sanjay for a launch check</a></div></aside>
+<script>{
+const A=[['phones','Read every student\'s phone number'],['credits','Give yourself 999 lessons'],['price','Pay $1 for the $200 pack'],['fakepay','Fake a payment'],['clicks','Book 5 lessons with 1 credit'],['recording','Open someone\'s private recording'],['aibill','Run up the owner\'s AI bill']]
+const $=i=>document.getElementById(i),frame=$('frame'),main=document.querySelector('.main'),wait=new Map();let v='before',n=0,up=false,busy=false,got={},failed=false
+const press=(els,on)=>els.forEach(b=>b.setAttribute('aria-pressed',b===on)),people=[...document.querySelectorAll('[data-who]')]
+const ask=m=>new Promise((ok,no)=>{const id=++n;wait.set(id,[ok,no]);frame.contentWindow.postMessage({id,...m},'*')})
+$('list').innerHTML=A.map(([k,t])=>`<div class="row" id="r-${k}"><h3>${t}</h3><button data-k="${k}">Try it</button></div>`).join('')
+const runs=[...document.querySelectorAll('[data-k]'),$('all')]
+const lock=()=>[...runs,...people].forEach(b=>b.disabled=!up||busy)
+const tally=()=>{const r=Object.values(got),s=r.filter(x=>!x).length;$('score').textContent=r.length?`${s} of ${r.length} attacks got through`:'No attacks run yet'}
+function start(){up=false;busy=false;got={};wait.clear();failed=false;tally();lock();$('load').hidden=false;$('pct').textContent='0%';$('fill').style.width='0';$('loadmsg').textContent='Starting a real PostgreSQL database in your browser'
+  document.querySelectorAll('.row p,.row details').forEach(e=>e.remove());press(people,people[0]);frame.src=v+'.html'}
+addEventListener('message',e=>{const d=e.data;if(e.source!==frame.contentWindow||!d?.lessonloft)return
+  if(d.progress&&!up){$('pct').textContent=d.progress+'%';$('fill').style.width=d.progress+'%'}
+  if(d.ready){up=true;$('load').hidden=true;lock()}
+  if(d.failed){failed=true;$('pct').textContent='Not loaded';$('loadmsg').textContent='The database could not start in this browser. Try Reset demo, or open the page in Chrome, Edge or Safari.';console.error(d.failed)}
+  const w=wait.get(d.id);if(w){wait.delete(d.id);d.error?w[1](new Error(d.error)):w[0](d.result)}})
+async function run(k){const row=$('r-'+k);row.querySelectorAll('p,details').forEach(e=>e.remove());const p=document.createElement('p');p.textContent='Trying';row.append(p)
+  try{const r=await ask({attack:k});got[k]=r.safe;p.className=r.safe?'held':'got';p.textContent=r.said;const d=document.createElement('details'),s=document.createElement('summary'),c=document.createElement('pre');s.textContent='See the request and answer';c.textContent=r.detail;d.append(s,c);row.append(d);if(r.page)press(people,people[1])}catch(e){p.textContent='This attack did not run. Press Reset demo and try again.'}tally()}
+const guard=async f=>{if(!up||busy)return;busy=true;lock();try{await f()}finally{busy=false;lock()}}
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>guard(()=>run(b.dataset.k)))
+$('all').onclick=()=>guard(async()=>{for(const[k]of A)await run(k)})
+people.forEach(b=>b.onclick=()=>guard(async()=>{press(people,b);await ask({who:b.dataset.who})}))
+$('reset').onclick=start
+for(const x of['before','after'])$('v-'+x).onclick=()=>{if(v===x)return;v=x;press([$('v-before'),$('v-after')],$('v-'+x));start()}
+for(const x of['app','attacks'])$('t-'+x).onclick=()=>{main.dataset.tab=x;press([$('t-app'),$('t-attacks')],$('t-'+x))}
+start()
+}</script></body></html>
