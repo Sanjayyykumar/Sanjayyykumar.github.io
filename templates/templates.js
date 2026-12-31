@@ -3,6 +3,7 @@ window.STUDIO={name:'Idharyn Labs',email:'sanjayyykumarr23@gmail.com',contact:'h
 window.TEMPLATES=[
 {id:'homestay',type:'web',name:'Kitaki',kind:'Homestay booking',color:'#4a5f9e',path:'websites/homestay/index.html',does:'Guests see which rooms are free and book directly; the owner runs it all from a phone',fits:'Homestays, farm stays, small resorts'},
 {id:'builder',type:'web',name:'Kattada',kind:'Home builder',color:'#35130c',path:'websites/builder/index.html',does:'Scroll and a house goes up in 3D, stage by stage, then price your own plot',fits:'Builders, civil engineers, contractors'},
+{id:'salon',type:'web',name:'Kannadi',kind:'Salon appointments',color:'#5b1029',path:'websites/salon/index.html',does:'An empty chair at a lit mirror is a free stylist; the owner runs the day by chair',fits:'Salons, spas, tutors, studios'},
 {id:'store',type:'web',name:'Ottu',kind:'Online store',color:'#f1562b',path:'websites/store/index.html',does:'Filter and sort products, open details, fill a bag that remembers itself',fits:'Shops, makers, small brands'},
 {id:'apartments',type:'web',name:'Sandhya',kind:'Property launch',color:'#573c86',path:'websites/apartments/index.html',does:'Point at a floor to see its homes, then work out the monthly payment',fits:'Builders, agents, co-living'},
 {id:'restaurant',type:'web',name:'Kadal',kind:'Restaurant',color:'#0a5c63',path:'websites/restaurant/index.html',does:'Today\'s catch with portions left, a menu you can filter, table requests',fits:'Restaurants, cafés, caterers'},
