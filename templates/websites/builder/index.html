@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Kattada: home builder website demo</title>
 <meta name="description" content="Scroll to watch a house go up in 14 real stages, then work out its cost and schedule. A demo website for a building company, by Idharyn Labs.">
+<link rel="canonical" href="https://sanjay-kumar-s.netlify.app/templates/websites/builder/">
+<meta property="og:type" content="website"><meta property="og:title" content="Watch a house build itself as you scroll"><meta property="og:description" content="Scroll to watch a house go up in 14 real stages, then work out its cost and schedule. A demo website for a building company, by Idharyn Labs."><meta property="og:url" content="https://sanjay-kumar-s.netlify.app/templates/websites/builder/"><meta property="og:image" content="https://sanjay-kumar-s.netlify.app/templates/websites/builder/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#35130c">
 <meta name="claude:search" content="A demo website for a home building company. Scrolling builds a detailed 3D two-floor house from bare ground through 14 real stages: excavation, footings, plinth, pillars, slab moulds and casting, brickwork, wiring, plaster, false ceiling, paint and handover, with a live day count and cost. Glass panels sit on brick, cement and gravel textures, in three switchable colour themes. It also has package prices per square foot, a cost and schedule estimator, item rates, a brick calculator, FAQ and an enquiry form.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap">
@@ -46,7 +48,7 @@ header a{text-decoration:none;font-weight:600;font-size:16px;min-height:44px;dis
 header .btn{font-size:16px;min-height:44px;padding:0 18px}header a:not(.btn):hover{text-decoration:underline}
 
 #build{height:1750vh;position:relative;background:var(--deep);color:#fff}
-#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#4f97d6}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#241a3a url(textures/poster.webp) center/cover}@media(max-width:760px){#stage{background-image:url(textures/poster-phone.webp)}}
 #stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
 #stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(var(--dr),.95),rgba(var(--dr),.88) 32%,transparent 53%),linear-gradient(180deg,rgba(var(--dr),.8),transparent 90px)}
 .cap{position:absolute;z-index:2;left:max(5vw,18px);top:46%;width:min(32vw,460px);transform:translateY(calc(-50% + 24px));opacity:0;pointer-events:none;transition:opacity .3s,transform .45s cubic-bezier(.2,.7,.2,1)}
@@ -73,10 +75,17 @@ header .btn{font-size:16px;min-height:44px;padding:0 18px}header a:not(.btn):hov
 .sw{width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:conic-gradient(var(--1) 0 33.3%,var(--2) 0 66.6%,var(--3) 0);flex:none}
 #th>div{position:absolute;right:0;top:52px;width:214px;padding:10px;border-radius:20px;background:rgba(var(--dr),.92)}#th button{display:flex;gap:12px;align-items:center;width:100%;min-height:48px;padding:0 12px;border:0;border-radius:12px;background:none;color:#fff;font-weight:600;font-size:16px;cursor:pointer;text-align:left}#th button:hover{background:rgba(255,255,255,.12)}#th button[aria-pressed=true]{background:rgba(255,255,255,.2)}
 @media(max-width:760px){header{gap:8px}}
+
+#hud{pointer-events:none}#hud>nav{display:flex;gap:3px;margin-top:4px;pointer-events:auto}#segs button{flex:1 1 0;height:30px;padding:0;border:0;background:none;cursor:pointer;position:relative}#segs button::before,#segs i{content:"";position:absolute;left:0;top:12px;height:6px;border-radius:6px}#segs button::before{right:0;background:rgba(255,255,255,.26);transition:background .2s}#segs button:hover::before{background:rgba(255,255,255,.55)}#segs i{background:var(--a);width:0}#hud.off nav{pointer-events:none}
+#play{position:absolute;z-index:3;right:max(5vw,18px);bottom:28px;width:60px;height:60px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(var(--dr),.82);color:#fff;cursor:pointer;display:grid;place-items:center;transition:transform .18s,background .2s}#play:hover{background:var(--a);color:var(--ink)}#play:active{transform:scale(.94)}#play svg{width:24px;height:24px}#play .pz,#play.on .pl{display:none}#play.on .pz{display:block}
+header .btn{white-space:nowrap}header b{line-height:1.1}@media(max-width:760px){header b{font-size:19px}header .btn{padding:0 16px}}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:20}
+.still #play,.still #play2{display:none}.still #stage{padding-top:calc(min(74vh,620px) + 40px)}.two{flex-wrap:wrap}.two .btn{white-space:nowrap}form .two{gap:12px;margin-top:0}form .two .btn{flex:1 1 170px;padding:0 14px}
+@media(max-width:760px){#play{top:74px;bottom:auto;width:52px;height:52px}#hud{bottom:8px}}
 </style>
-<header id="top"><b><svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><g fill="#e2684a"><path d="M0 0h17v6H0zM19 0h11v6H19zM0 8h9v6H0zM11 8h19v6H11zM0 16h17v6H0zM19 16h11v6H19z"/></g></svg>Kattada</b><a class="opt" href="#prices">Prices</a><a class="opt" href="#plan">Cost and schedule</a><a class="opt" href="#services">Services</a><a class="opt" href="#projects">Projects</a><details id="th"><summary aria-label="Change colour theme"><i class="sw"></i></summary><div><button type="button" data-c="terra"><i class="sw" style="--1:#35130c;--2:#a8432a;--3:#ffb892"></i>Terracotta</button><button type="button" data-c="blue"><i class="sw" style="--1:#10204f;--2:#2b4c9e;--3:#ffcf5c"></i>Blueprint</button><button type="button" data-c="graph"><i class="sw" style="--1:#191a1d;--2:#d8d5cf;--3:#ff8a3d"></i>Graphite</button></div></details><a class="btn" href="#enquire">Get a quote</a></header>
+<a class="btn skip" href="#prices">Skip the build, go to prices</a><header id="top"><b><svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><g fill="#e2684a"><path d="M0 0h17v6H0zM19 0h11v6H19zM0 8h9v6H0zM11 8h19v6H11zM0 16h17v6H0zM19 16h11v6H19z"/></g></svg><span data-co>Kattada</span></b><a class="opt" href="#prices">Prices</a><a class="opt" href="#plan">Cost and schedule</a><a class="opt" href="#services">Services</a><a class="opt" href="#projects">Projects</a><details id="th"><summary aria-label="Change colour theme"><i class="sw"></i></summary><div><button type="button" data-c="terra"><i class="sw" style="--1:#35130c;--2:#a8432a;--3:#ffb892"></i>Terracotta</button><button type="button" data-c="blue"><i class="sw" style="--1:#10204f;--2:#2b4c9e;--3:#ffcf5c"></i>Blueprint</button><button type="button" data-c="graph"><i class="sw" style="--1:#191a1d;--2:#d8d5cf;--3:#ff8a3d"></i>Graphite</button></div></details><a class="btn" href="#enquire">Get a quote</a></header>
 <main><section id="build" aria-label="How we build a house, stage by stage"><div id="stage">
-<div class="cap on"><h1>We build your home from bare ground to handover</h1><p>14 stages, 300 days, one fixed price. <span id="sc">Scroll to watch this house go up, with the real steps, days and cost of each stage.</span></p><div class="two"><a class="btn" href="#prices">See prices</a><a class="lnk" href="#enquire">Get a quote</a></div></div>
+<div class="cap on"><h1>We build your home from bare ground to handover</h1><p>14 stages, 300 days, one fixed price. <span id="sc">Scroll to watch this house go up, with the real steps, days and cost of each stage.</span></p><div class="two"><a class="btn" href="#prices">See prices</a><button type="button" class="btn o" id="play2">Play the build</button></div></div>
 <div class="cap"><small>Stage 1 of 14, day 1 to 10</small><h2>Soil test and marking out</h2><p>We test what the ground can carry, then mark every pillar on the cleared plot.</p><ol><li>Clear the plot, test the soil</li><li>Peg the corners, check diagonals</li><li>Mark footings in white lime</li></ol></div>
 <div class="cap"><small>Stage 2 of 14, day 11 to 18</small><h2>Excavation</h2><p>Twelve pits go down to firm soil, about 1.5 m here.</p><ol><li>Dig a pit for each pillar</li><li>Trim the sides, level the base</li><li>Engineer approves the depth</li></ol></div>
 <div class="cap"><small>Stage 3 of 14, day 19 to 34</small><h2>Footings</h2><p>Wide concrete pads spread the weight of the house into the soil.</p><ol><li>Lay a 100 mm concrete bed</li><li>Tie the steel mats and pillar bars</li><li>Cast in M25 concrete, then cure</li></ol></div>
@@ -91,7 +100,8 @@ header .btn{font-size:16px;min-height:44px;padding:0 18px}header a:not(.btn):hov
 <div class="cap"><small>Stage 12 of 14, day 223 to 256</small><h2>Flooring and false ceiling</h2><p>The house is cut open here so you can see the work inside.</p><ol><li>Lay and level the floor tiles</li><li>Hang the metal ceiling frame</li><li>Fix gypsum boards, lights, kitchen</li></ol></div>
 <div class="cap"><small>Stage 13 of 14, day 257 to 290</small><h2>Windows, doors and paint</h2><p>Frames are sealed against rain before the final coats go on.</p><ol><li>Fix frames, glass and doors</li><li>Putty, sand and prime</li><li>Two coats of paint, balcony rails</li></ol></div>
 <div class="cap"><small>Stage 14 of 14, day 291 to 300</small><h2>Handover</h2><p>You walk through with our engineer and list anything that needs fixing.</p><ol><li>Compound wall and planting</li><li>Test water, power and drains</li><li>Keys, drawings and warranty papers</li></ol></div>
-<div id="hud" class="off" aria-hidden="true"><dl><div><dt>Day of 300</dt><dd id="hd">0</dd></div><div><dt>Cost so far</dt><dd id="hc">₹0</dd></div><div><dt>Bricks laid</dt><dd id="hb">0</dd></div></dl><i><i id="bar"></i></i></div>
+<div id="hud" class="off"><dl><div><dt>Day of 300</dt><dd id="hd">0</dd></div><div><dt>Cost so far</dt><dd id="hc">₹0</dd></div><div><dt>Bricks laid</dt><dd id="hb">0</dd></div></dl><nav id="segs" aria-label="Building stages"></nav></div>
+<button id="play" type="button" aria-label="Play the build"><svg class="pl" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.500-7.500z"/></svg><svg class="pz" viewBox="0 0 24 24" fill="currentColor"><path d="M6.500 5h4v14h-4zM13.500 5h4v14h-4z"/></svg></button>
 </div></section>
 <style>
 #prices{--c:var(--l)}#prices .in>p{margin-top:18px}
@@ -151,9 +161,14 @@ footer{position:relative;background:var(--d);color:#fff;padding:44px max(5vw,16p
 @media(max-width:860px){#enquire .in{grid-template-columns:minmax(0,1fr)}form{gap:14px}}@media(max-width:420px){form{grid-template-columns:minmax(0,1fr)}}</style>
 <section id="enquire" class="band bri lt"><div class="in"><div class="glass w1"><h2>Tell us about your plot</h2><p style="margin-top:16px">Share the basics and we will call to arrange a site visit.</p><dl><div><dt>Phone (sample)</dt><dd>080 5550 0142</dd></div><div><dt>Email (sample)</dt><dd>hello@kattada.example</dd></div><div><dt>Site office (sample)</dt><dd>Bengaluru, Karnataka</dd></div></dl></div>
 <form id="f" class="glass smoke"><fieldset class="seg w"><legend>What do you want to build?</legend><label><input type="radio" name="ty" id="ty0" value="House" checked><span>House</span></label><label><input type="radio" name="ty" id="ty1" value="Extra floor"><span>Extra floor</span></label><label><input type="radio" name="ty" id="ty2" value="Office or shop"><span>Office or shop</span></label><label><input type="radio" name="ty" id="ty3" value="Warehouse"><span>Warehouse</span></label><label><input type="radio" name="ty" id="ty4" value="Repair"><span>Repair</span></label></fieldset>
-<label class="fl"><input id="nm" required autocomplete="name" placeholder=" "><span>Your name</span></label><label class="fl"><input id="ph" type="tel" required autocomplete="tel" placeholder=" "><span>Phone number</span></label><label class="fl w"><textarea id="ms" rows="3" placeholder=" "></textarea><span>Plot location, size, anything else</span></label>
-<div id="att" class="w"><div><small>Your estimate goes with this</small><b id="ae"></b></div><a href="#plan">Change</a></div><div class="w"><button class="btn">Request a site visit</button><p id="ok" role="status"></p></div></form></div></section>
-</main><footer><div class="in"><span>Kattada civil works. Demo website for a fictional company.</span><a href="#build">Watch the build</a><a href="#prices">Prices</a><a href="#calc">Brick calculator</a><a href="#faq">FAQ</a><div class="cr">Designed and built by <a href="https://idharynlabs.sanjayyykumar23.workers.dev/">Idharyn Labs</a></div></div></footer>
+<label class="fl"><input id="nm" required autocomplete="name" placeholder=" "><span>Your name</span></label><label class="fl"><input id="ph" type="tel" autocomplete="tel" placeholder=" "><span>Phone (optional)</span></label><label class="fl w"><textarea id="ms" rows="3" placeholder=" "></textarea><span>Plot location, size, anything else</span></label>
+<div id="att" class="w"><div><small>Your estimate goes with this</small><b id="ae"></b></div><a href="#plan">Change</a></div><div class="w"><div class="two"><button class="btn">Send on WhatsApp</button><button type="button" class="btn o" id="cp">Copy enquiry</button></div><p id="ok" role="status">This demo sends to Idharyn Labs, who built this site.</p></div></form></div></section>
+</main><footer><div class="in"><span id="fn"><span data-co>Kattada civil works</span>. Demo website for a fictional company.</span><a href="#build">Watch the build</a><a href="#prices">Prices</a><a href="#calc">Brick calculator</a><a href="#faq">FAQ</a><div class="cr">Designed and built by <a href="https://idharynlabs.sanjayyykumar23.workers.dev/">Idharyn Labs</a></div></div></footer>
+<script>
+// Change these for each client. A link ending in ?company=Name shows that name across the demo.
+const SITE={company:'Kattada',whatsapp:'919741879958'};
+{const q=(new URLSearchParams(location.search).get('company')||'').replace(/\s+/g,' ').trim().slice(0,32);if(q){SITE.company=q;document.querySelectorAll('[data-co]').forEach(e=>e.textContent=q);document.title=q+': website demo';document.getElementById('fn').textContent='Sample website shown to '+q+'. Prices, projects and contact details are examples.';const m=document.createElement('meta');m.name='robots';m.content='noindex';document.head.append(m)}}
+</script>
 <script>{
 const $=i=>document.getElementById(i),R=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
 const grid=(x,y,c,r,dx,dy,w,h,f)=>Array.from({length:c*r},(_,i)=>R(x+i%c*dx,y+(i/c|0)*dy,w,h,typeof f=='function'?f(i):f)).join('');
@@ -177,13 +192,15 @@ for(let r=0;r*.1<H-.01;r++)for(let c=-(r%2)/2;c*.2<L-.01;c++){const a=Math.max(0
 if(O){const x=1.4*k+(L-ow)*k/2,y=g-Math.min(H-.15,oh+(H-oh)/2)*k;s+=R(x-3,y-3,ow*k+6,oh*k+6,'#fff')+R(x,y,ow*k,oh*k,'#7db7e0')+R(x+ow*k/2-1.5,y,3,oh*k,'#fff')}
 const x=.7*k,q=1.7*k;s+=`<g fill="#17409a"><circle cx="${x}" cy="${g-q*.92}" r="${q*.075}"/><path d="M${x-q*.12} ${g-q*.8}q${q*.12} ${-q*.06} ${q*.24} 0l${q*.03} ${q*.36}h${-q*.06}l${-q*.02} ${q*.44}h${-q*.07}l${-q*.02} ${-q*.4}l${-q*.02} ${q*.4}h${-q*.07}l${-q*.02} ${-q*.44}h${-q*.06}z"/></g>`+R(0,g,600,3,'#1b1a19');$('wall').innerHTML=s};
 for(const i of['len','hei','ope','tk1','tk2'])$(i).addEventListener('input',calc);calc();
-$('f').onsubmit=e=>{e.preventDefault();$('ok').textContent='Thanks, '+$('nm').value.trim()+'. This is a demo, so nothing was sent. On a live site this would reach your inbox.'};
+const enq=()=>[`Hi, I am ${$('nm').value.trim()||'...'}.`,`I saw the ${SITE.company} website.`,'',`I want to build: ${document.querySelector('[name=ty]:checked').value}`,`Estimate: ${$('ae').textContent}, ${document.querySelector('[name=fl]:checked').nextSibling.textContent}`,$('ph').value.trim()&&`Phone: ${$('ph').value.trim()}`,$('ms').value.trim()&&`Details: ${$('ms').value.trim()}`].filter((x,i)=>x||i==2).join('\n');
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(enq());$('ok').textContent='Enquiry copied. Paste it into any chat or email.'}catch(e){$('ok').textContent=enq()}};
+$('f').onsubmit=e=>{e.preventDefault();const u='https://wa.me/'+SITE.whatsapp+'?text='+encodeURIComponent(enq()),a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent='Open WhatsApp again';a.click();$('ok').replaceChildren('Your message is ready in WhatsApp. Press send there. ',a)};
 }</script>
 <script>
 // Rates, areas and stage data used by the 3D build and the estimator
 const RATE=2350,HOUSE=1900,DAYS=[0, 10, 18, 34, 50, 60, 72, 94, 140, 172, 190, 222, 256, 290, 300],SHARE=[2, 2, 7, 6, 4, 8, 6, 14, 11, 9, 8, 12, 9, 2],STAGES=['Soil test and marking out', 'Excavation', 'Footings', 'Plinth', 'Pillars', 'Slab mould and steel', 'Slab casting and curing', 'First floor and roof slab', 'Brickwork', 'Wiring and plumbing', 'Plaster and waterproofing', 'Flooring and false ceiling', 'Windows, doors and paint', 'Handover'];
 const INR=x=>x>=1e7?'₹'+(x/1e7).toFixed(2)+' crore':x>=1e5?'₹'+(x/1e5).toFixed(x<1e6?2:1)+' lakh':'₹'+Math.round(x).toLocaleString('en-IN');
-Object.assign(window,{RATE,HOUSE,DAYS,SHARE,INR});
+Object.assign(window,{RATE,HOUSE,DAYS,SHARE,INR,STAGES});
 {const $=i=>document.getElementById(i),Q=n=>document.querySelector(`[name=${n}]:checked`);let shown=0,tw;const roll=t=>{cancelAnimationFrame(tw);const a=shown||t,s=performance.now(),st=n=>{const k=Math.min(1,(n-s)/350),e=1-(1-k)**3;shown=a+(t-a)*e;$('tv').textContent=INR(shown);if(k<1)tw=requestAnimationFrame(st)};st(s)};
 const plan=()=>{const a=+$('ar').value,f=+Q('fl').value,t=a*Q('pa').value,d=Math.round((140+45*f+a*.0368)/5)*5,k=d/300;
 $('ao').textContent=a.toLocaleString('en-IN')+' sq ft';roll(t);$('td').textContent=`About ${d} days, or ${Math.round(d/30.4)} months, after approvals`;$('ae').textContent=`${a.toLocaleString('en-IN')} sq ft, ${Q('pa').nextSibling.textContent}, ${INR(t)}`;
@@ -369,12 +386,13 @@ const WT=[.9,.9,1,.9,1,1,1.1,1.5,1.9,.9,1.1,1.4,1.1,.9],SW=WT.reduce((a,b)=>a+b)
 const key=(p,ks)=>{for(let i=1;i<ks.length;i++)if(p<=ks[i][0]){const[a,x]=ks[i-1],[b,y]=ks[i];return x.clone().lerp(y,io(seg(p,a,b)))}return ks[ks.length-1][1].clone()};
 const K=[[.5,.5,.92,0,.5,.5],[.35,.6,.9,0,0,-1],[.45,.98,.66,.4,-.8,.2],[.5,.72,.78,0,0,0],[.34,.3,.72,0,1.8,0],[.12,.2,.74,0,2.1,0],[-.2,.42,.86,.6,2.6,0],[-.45,.3,.95,0,3.6,0],[.42,.26,1.02,.4,3.4,1],[.3,.24,.92,0,4,0],[-.35,.22,.94,0,3.9,0],[-.12,.17,.92,0,3.8,0],[.1,.1,.8,0,3.8,0],[.38,.17,.98,0,3.8,0],[.46,.16,.96,0,3.6,0]];
 const skT=[[0,'#4f97d6'],[.93,'#5a97cf'],[1,'#142253']].map(k=>[k[0],C(k[1])]),skH=[[0,'#cfe4f2'],[.93,'#dfe3e6'],[1,'#5d5f92']].map(k=>[k[0],C(k[1])]),css=c=>'#'+c.convertLinearToSRGB().getHexString();
-const day=window.DAYS,shr=window.SHARE,HERO=.045;let vw=1,vh=1,phone=false,lastHud='';
+const segs=WT.map((w,i)=>{const e=document.createElement('button');e.type='button';e.style.flexGrow=w;e.setAttribute('aria-label','Go to stage '+(i+1)+', '+window.STAGES[i]);e.append(document.createElement('i'));e.onclick=()=>{stop();goto(HERO+(ST[i]+.12*(ST[i+1]-ST[i]))*(.992-HERO),'smooth')};$('segs').append(e);return e});
+const day=window.DAYS,shr=window.SHARE,HERO=.045;let vw=1,vh=1,phone=false,lastHud='',ratio=0;
 function pose(p){
  const b=still?1:p<.006?1:p<HERO?1-io(seg(p,.006,HERO)):seg(p,HERO,.992),hero=!still&&p<HERO*.75;
  let si=0;while(si<13&&b>=ST[si+1])si++;const L=(i,a=0,z=1)=>seg((b-ST[i])/(ST[i+1]-ST[i]),a,z),E=(...a)=>ease(L(...a));
  // ground works
- const clr=L(0,0,.35);patch.visible=clr>0;patch.scale.setScalar(Math.max(clr,.01));weeds.forEach((w,i)=>w.visible=L(0,0,.35)<i/26*.8+.1);
+ const clr=L(0,0,.35);weeds.forEach((w,i)=>w.visible=L(0,0,.35)<i/26*.8+.1);
  pegs.visible=clr>.3&&L(2,0,.2)<1;pegs.scale.y=Math.max(.01,E(0,.35,.6));mark.visible=L(0,.6,1)>0&&L(1,.7,1)<1;mark.scale.x=Math.max(.01,L(0,.6,1));
  const fill=L(3,0,.4);pits.forEach(([w,f],i)=>{const d=io(L(1,.05+i*.055,.25+i*.055)),top=mix(-1.6*d,0,fill)-.004;f.scale.y=Math.max(.001,1.62+top);f.position.y=-1.62+(1.62+top)/2;f.visible=b>0;w.visible=d>0&&fill<1});
  const ei=E(1,0,.08),eo=L(1,.93,1);ex.visible=ei>0&&L(2,0,.2)<1;ex.position.x=-2.8-(1-ei)*14-L(2,0,.2)*16;const sw=Math.sin(b*420);cab.rotation.y=.1+sw*.55;bm.rotation.z=.55+Math.sin(b*420+1)*.12;st.rotation.z=-1.5+Math.cos(b*420)*.35;bk.rotation.z=-.4+Math.cos(b*420)*.5;
@@ -405,24 +423,30 @@ function pose(p){
  const rl=L(11,.72,.8);room.intensity=cu*(.35+rl*.55);room2.intensity=room.intensity;
  const pn=L(12,.52,.92);shells.pnt.visible=pn>0;PNT.constant=mix(-5.4,5.4,pn);edge.color.copy(C('#a9a6a0')).lerp(C('#fbf9f5'),L(12,.5,.8));shade.color.copy(edge.color);
  const fe=E(12,.9,1);fin.visible=fe>0;fin.scale.y=fe;fin.position.y=Y2*(1-fe);const ce=E(13,0,.3);cw.scale.y=vis(cw,ce);trees.forEach((g,i)=>g.scale.setScalar(g.userData.s*vis(g,E(13,.1+i*.03,.35+i*.03))));const ca=E(13,.4,.62);car.visible=ca>0;car.position.z=.4+(1-ca)*11;car.position.y=mix(0,F,seg(ca,.6,.9));
- pm.color.copy(C(soilC)).lerp(C('#b9ada0'),L(13,0,.35));gm.color.copy(C('#77854c')).lerp(C('#5c8a48'),L(13,0,.4));
+ pm.color.copy(C('#77854c')).lerp(C(soilC),io(clr)).lerp(C('#b9ada0'),L(13,0,.35));gm.color.copy(C('#77854c')).lerp(C('#5c8a48'),L(13,0,.4));
  lm.opacity=still?0:E(0,.55,1)*mix(1,.45,L(1,0,.3))*(1-L(8,0,.5));holo.visible=lm.opacity>.01;
  // light
- const n=L(13,.55,1);glass.emissiveIntensity=n*1.2;lamp.intensity=n*2;sun.intensity=1.08-.68*n;hemi.intensity=.62-.16*n;const hc=key(b,skH),hz=css(hc);stage.style.background=`linear-gradient(${css(key(b,skT))},${hz} 26%)`;sc.fog.color.set(hz);
+ const n=L(13,.55,1);glass.emissiveIntensity=n*1.2;lamp.intensity=n*2;sun.intensity=1.08-.68*n;hemi.intensity=.62-.16*n;const hc=key(b,skH),hz=css(hc);(still?gl.domElement:stage).style.background=`linear-gradient(${css(key(b,skT))},${hz} 26%)`;sc.fog.color.set(hz);
  // camera
  let k0=K[si],k1=K[si+1],kt=io(L(si));const k=k0.map((v,i)=>mix(v,k1[i],kt));if(si==11){const z=io(L(11,0,.2)),z2=io(L(11,.88,1));const m=[0,.1,phone?.7:.66,0,3.75,0];k.forEach((v,i)=>k[i]=mix(mix(K[11][i],m[i],z),K[12][i],z2))}
  const az=k[0]+(hero?.1:0),el=k[1],hf=Math.tan(cam.fov*PI/360),need=phone?16.5:19,d=Math.max(need/(2*hf*(vw/vh)*(phone?1:.66)),13/(2*hf*(phone?.5:.82)))*k[2];
  cam.position.set(k[3]+Math.sin(az)*Math.cos(el)*d,k[4]+Math.sin(el)*d,k[5]+Math.cos(az)*Math.cos(el)*d);cam.lookAt(k[3],k[4],k[5]);sc.fog.near=d+14;sc.fog.far=d+62;
  // read-outs
  const lp=L(si),D=hero?0:Math.round(mix(day[si],day[si+1],lp)),share=hero?0:mix(shr.slice(0,si).reduce((a,x)=>a+x,0),shr.slice(0,si+1).reduce((a,x)=>a+x,0),lp),br=dn?dn==N?TOT:Math.round(cum[dn-1]/10)*10:0,hud=[D,share.toFixed(1),br,hero,si,Math.floor(lp*3)].join();
- if(hud!==lastHud){lastHud=hud;$('hd').textContent=D;$('hc').textContent=window.INR(share/100*window.HOUSE*window.RATE);$('hb').textContent=br.toLocaleString('en-IN');$('bar').style.width=(hero?0:b*100)+'%';
+ if(hud!==lastHud){lastHud=hud;$('hd').textContent=D;$('hc').textContent=window.INR(share/100*window.HOUSE*window.RATE);$('hb').textContent=br.toLocaleString('en-IN');segs.forEach((e,i)=>e.firstChild.style.width=(hero?0:i<si?100:i==si?lp*100:0)+'%');segs.forEach((e,i)=>i==si&&!hero?e.setAttribute('aria-current','step'):e.removeAttribute('aria-current'));
   if(!still){$('hud').classList.toggle('off',hero);caps.forEach((e,i)=>{const on=hero?i==0:i==si+1;e.classList.toggle('on',on);e.inert=!on;if(on&&i)[...e.querySelectorAll('li')].forEach((l,j)=>{const c=Math.min(2,Math.floor(lp*3));l.className=j<c?'done':j==c?'now':''})})}}
  gl.render(sc,cam)}
 const target=()=>{const r=$('build').getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))};
 let cur=still?1:target(),run=false;
-const size=()=>{const w=stage.clientWidth,h=still?Math.min(innerHeight*.74,620):stage.clientHeight;if(!w||!h||w==vw&&h==vh)return;vw=w;vh=h;phone=w<=760;gl.setPixelRatio(Math.min(devicePixelRatio||1,phone?1.6:2));gl.setSize(w,h,false);cam.aspect=w/h;if(still)cam.clearViewOffset();else phone?cam.setViewOffset(w,h,0,h*.2,w,h):cam.setViewOffset(w,h,-w*.19,0,w,h);cam.updateProjectionMatrix();pose(cur)};
-const tick=()=>{const t=target(),d=t-cur;cur=Math.abs(d)<.0002||window.JUMP?t:cur+d*.13;pose(cur);if(cur!==t)requestAnimationFrame(tick);else run=false};
-if(!still)addEventListener('scroll',()=>{if(!run){run=true;requestAnimationFrame(tick)}},{passive:true});
+const size=()=>{const w=stage.clientWidth,h=still?Math.min(innerHeight*.74,620):stage.clientHeight;if(!w||!h||w==vw&&h==vh)return;vw=w;vh=h;phone=w<=760;ratio=ratio||Math.min(devicePixelRatio||1,phone?1.6:2);gl.setPixelRatio(ratio);gl.setSize(w,h,false);cam.aspect=w/h;if(still)cam.clearViewOffset();else phone?cam.setViewOffset(w,h,0,h*.2,w,h):cam.setViewOffset(w,h,-w*.19,0,w,h);cam.updateProjectionMatrix();pose(cur)};
+// slower devices: lower the sharpness, then shadow detail, until scrolling is smooth
+let last=0,slow=0,good=0,level=0;const tune=n=>{const dt=n-last;last=n;if(dt<=0||dt>400)return;dt>30?slow++:good++;if(slow+good<24)return;if(slow>14&&level<4){level++;if(level==2){sun.shadow.mapSize.setScalar(1024);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}else if(level==4){gl.shadowMap.type=T.BasicShadowMap;sc.traverse(o=>o.material&&[].concat(o.material).forEach(m=>m.needsUpdate=true))}else{ratio=Math.max(.9,ratio*.78);gl.setPixelRatio(ratio);gl.setSize(vw,vh,false)}}slow=good=0};
+const y0=()=>$('build').getBoundingClientRect().top+scrollY,goto=(p,b)=>scrollTo({top:y0()+p*($('build').offsetHeight-innerHeight),behavior:b});
+// play: scroll through the whole build at a steady pace; any touch, wheel or key takes over
+let playing=0;const pbn=$('play'),stop=()=>{playing=0;pbn.classList.remove('on');pbn.setAttribute('aria-label','Play the build')},play=()=>{let p=target();if(p>.985){p=0;goto(0,'instant')}playing=1;pbn.classList.add('on');pbn.setAttribute('aria-label','Pause the build');let t0=0;const step=n=>{if(!playing)return;if(t0){p+=Math.min(120,n-t0)/1000/(p<HERO?80:68);if(p>=1){goto(1,'instant');return stop()}goto(p,'instant')}t0=n;requestAnimationFrame(step)};requestAnimationFrame(step)};
+pbn.onclick=()=>playing?stop():play();$('play2').onclick=play;for(const e of['wheel','touchstart','keydown'])addEventListener(e,x=>{if(playing&&!pbn.contains(x.target))stop()},{passive:true});
+const tick=n=>{tune(n);const t=target(),d=t-cur;cur=Math.abs(d)<.0002||window.JUMP?t:cur+d*.13;pose(cur);if(cur!==t)requestAnimationFrame(tick);else run=false};
+if(!still)addEventListener('scroll',()=>{if(!run&&target()!==cur){run=true;last=0;requestAnimationFrame(tick)}},{passive:true});
 const ro=new ResizeObserver(size);ro.observe(stage);size();
 }}
 </script>
