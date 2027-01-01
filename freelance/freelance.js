@@ -18,16 +18,18 @@
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   var clock = $('#clock');
+  if (clock) {
   var tick = function () { clock.textContent = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' }); };
   tick(); setInterval(tick, 20000);
+  }
 
   // Sample picker. Without JavaScript they are all simply listed.
   var stage = $('.t-stage');
-  stage.classList.add('one');
-  // Each panel plays a short clip of the sample working; the colour spreads from the button that was pressed.
-  all('.t-panel').forEach(function (p) {
-    var id = p.id.slice(2), shots = p.querySelectorAll('.t-shot img');
-    Reel.add(shots.length > 1 ? shots[1] : shots[0], '../templates/clips/' + id + '.mp4');
+  if ($('[name=biz]')) stage.classList.add('one');
+  // Anything with data-clip plays a short clip of the sample working; the colour spreads from the button that was pressed.
+  all('[data-clip]').forEach(function (p) {
+    var shots = p.querySelectorAll('img');
+    Reel.add(shots.length > 1 ? shots[1] : shots[0], p.dataset.clip);
   });
   Reel.button($('.t-pause'));
   var show = function (id, from) {
@@ -41,7 +43,19 @@
   };
   all('[name=biz]').forEach(function (r) { r.addEventListener('change', function () { show(r.value, r.parentNode); }); if (r.checked) show(r.value); });
 
+  // Homestay payback: nights booked directly until the site has paid for itself
+  var price = $('#pb-price'), share = $('#pb-share');
+  if (price) {
+    var work = function () {
+      var keep = Math.round(price.value * share.value / 100), rs = function (n) { return '₹' + Number(n).toLocaleString('en-IN'); };
+      $('#pb-p').textContent = rs(price.value); $('#pb-s').textContent = share.value + '%'; $('#pb-k').textContent = rs(keep);
+      $('#pb-n').textContent = Math.ceil(25000 / keep) + ' nights';
+    };
+    price.addEventListener('input', work); share.addEventListener('input', work); work();
+  }
+
   var form = $('#brief');
+  if (!form) return;
   all('[data-ask]').forEach(function (a) {
     a.addEventListener('click', function () { form.need.value = a.dataset.ask + ' '; setTimeout(function () { form.need.focus({ preventScroll: true }); }, 600); });
   });

@@ -11,5 +11,9 @@
   </head>
   <body>
     <div id="root"></div>
-  </body>
+  <script>
+// freelance page link: /orderflow/#owner opens the shop owner's side
+if(location.hash==='#owner'){let n=0;const t=setInterval(()=>{const b=[...document.querySelectorAll('button,a,label')].find(e=>e.textContent.trim()==='Shop owner');if(b||++n>60){clearInterval(t);b&&b.click()}},50)}
+</script>
+</body>
 </html>
