@@ -43,6 +43,17 @@
   };
   all('[name=biz]').forEach(function (r) { r.addEventListener('change', function () { show(r.value, r.parentNode); }); if (r.checked) show(r.value); });
 
+  // Homestay payback: nights booked directly until the site has paid for itself
+  var price = $('#pb-price'), share = $('#pb-share');
+  if (price) {
+    var work = function () {
+      var keep = Math.round(price.value * share.value / 100), rs = function (n) { return '₹' + Number(n).toLocaleString('en-IN'); };
+      $('#pb-p').textContent = rs(price.value); $('#pb-s').textContent = share.value + '%'; $('#pb-k').textContent = rs(keep);
+      $('#pb-n').textContent = Math.ceil(25000 / keep) + ' nights';
+    };
+    price.addEventListener('input', work); share.addEventListener('input', work); work();
+  }
+
   var form = $('#brief');
   if (!form) return;
   all('[data-ask]').forEach(function (a) {
