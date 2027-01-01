@@ -1,49 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kadal Kitchen</title>
-<meta name="description" content="Coastal cooking from Tamil Nadu and Kerala. See today's catch and book a table.">
-<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="motion.css">
-</head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kadal கடல் seafood restaurant demo</title>
+<meta name="description" content="Touch the water, pick a table, keep a dish. A working restaurant demo with table booking and a daily menu the owner edits.">
+<meta name="theme-color" content="#04233f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23073b6b'/%3E%3Cg fill='none' stroke='%239fdcff' stroke-width='2'%3E%3Ccircle cx='16' cy='16' r='3'/%3E%3Ccircle cx='16' cy='16' r='7.5'/%3E%3Ccircle cx='16' cy='16' r='12'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arima:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap bar">
-  <a class="logo" href="#main">Kadal</a>
-  <nav class="links" id="nav" aria-label="Main"><a href="#catch">Today's catch</a><a href="#menu">Menu</a><a href="#table">Book a table</a><a href="#where">Where we are</a></nav>
-  <button class="burger" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
-</div></header>
-<main id="main">
-<section class="hero">
-  <img src="img/food_hero.webp" width="1800" height="1200" fetchpriority="high" alt="Brass plate on a banana leaf with rice, a whole masala fish, prawn curry, dal and a papad">
-  <div class="wrap"><h1>Landed at five, on your leaf by noon</h1><div class="acts"><a class="btn" href="#table">Book a table</a><a class="btn alt" href="#menu">See the menu</a></div></div>
-</section>
-<section id="catch" class="catch"><div class="wrap">
-  <h2>Today's catch</h2><p>We buy what the boats bring. When a fish is finished, it is finished.</p>
-  <ul id="fish"></ul>
-</div></section>
-<section id="menu" class="menu"><div class="wrap">
-  <div class="head"><h2>The menu</h2><div class="tabs" id="tabs" role="group" aria-label="Filter the menu"></div></div>
-  <div class="stars" id="stars"></div>
-  <ul class="list" id="list" aria-live="polite"></ul>
-  <p class="note">One chilli is gentle, three is how the cooks eat it. Tell us about allergies when you order.</p>
-</div></section>
-<section id="table" class="table"><div class="wrap two">
-  <div><h2>Keep a table</h2><p>We hold tables for 15 minutes. For more than eight people, call us and we will set the long table by the window.</p><p class="tel"><a href="tel:+914455501877">044 5550 1877</a></p></div>
-  <form id="res" data-done="Table request sent. We will confirm by message.">
-    <div class="f"><span class="lab" id="pl">How many people?</span><div class="nums" id="ppl" role="group" aria-labelledby="pl"></div></div>
-    <div class="f half"><label for="date">Day</label><input id="date" type="date" required data-msg="choose a day."></div>
-    <div class="f half"><label for="time">Time</label><select id="time"></select></div>
-    <div class="f half"><label for="nm">Your name</label><input id="nm" autocomplete="name" required data-msg="tell us your name."></div>
-    <div class="f half"><label for="ph">Mobile number</label><input id="ph" type="tel" autocomplete="tel" required pattern="[0-9+ ]{10,15}" data-msg="enter a 10 digit number."></div>
-    <button class="btn">Request this table</button>
-  </form>
-</div></section>
-<section id="where" class="where"><div class="wrap two">
-  <div><h2>Besant Nagar, two streets from the sea</h2><p>14 Beach Cross Road, Chennai. Street parking after 7 pm. The ground floor is step-free.</p></div>
-  <dl><dt>Lunch, every day</dt><dd>12 to 3.30</dd><dt>Dinner, Tuesday to Sunday</dt><dd>7 to 11</dd><dt>Sunday thali</dt><dd>12 until it runs out</dd></dl>
-</div></section>
-</main>
-<footer><div class="wrap foot"><b>Kadal</b><span>Sample website by Idharyn Labs. The restaurant, dishes and prices are made up.</span></div></footer>
-<script src="kit.js"></script><script src="script.js"></script><script src="motion.js"></script>
+<nav class="demo" aria-label="Demo view"><span>Demo</span><a href="#guest">Guest</a><a href="#owner">Owner</a><a href="#clash">Clash test</a></nav>
+<main id="view" tabindex="-1"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+<noscript><p style="padding:24px">This demo needs JavaScript.</p></noscript>
+<script src="engine.js"></script><script src="water.js"></script><script src="app.js"></script>
 </body></html>
