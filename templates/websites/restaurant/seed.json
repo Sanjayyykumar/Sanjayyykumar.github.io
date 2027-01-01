@@ -1,0 +1,25 @@
+{"hours":{"lunch":{"days":[0,1,2,3,4,5,6],"from":720,"to":930},"dinner":{"days":[0,2,3,4,5,6],"from":1140,"to":1380}},
+"note":"Mackerel and seer fish came in this morning. The prawns are small and sweet today.",
+"tables":[
+{"id":"1","seats":2,"min":1,"x":13,"y":24},{"id":"2","seats":2,"min":1,"x":31,"y":15},{"id":"3","seats":2,"min":1,"x":50,"y":23},
+{"id":"4","seats":4,"min":2,"x":72,"y":18},{"id":"5","seats":4,"min":2,"x":89,"y":38},{"id":"6","seats":4,"min":2,"x":17,"y":55},{"id":"7","seats":4,"min":2,"x":37,"y":42},
+{"id":"8","seats":6,"min":4,"x":65,"y":52},{"id":"9","seats":8,"min":6,"x":42,"y":80}],
+"dishes":[
+{"id":"ayala","name":"Ayala varuval","about":"A whole mackerel in chilli paste, fried dark, with rice and a mild vegetable curry","price":420,"part":"Fish","heat":3,"daily":8,"on":true,"photo":"photos/ayala.webp"},
+{"id":"moilee","name":"Meen moilee","about":"A thick fish steak in turmeric and coconut milk, with green chilli and tomato","price":520,"part":"Fish","heat":1,"daily":6,"on":true,"photo":"photos/moilee.webp"},
+{"id":"kuzhambu","name":"Meen kuzhambu","about":"Fish simmered in red chilli and tomato until the gravy clings","price":480,"part":"Fish","heat":3,"daily":10,"on":true,"photo":"photos/kuzhambu.webp"},
+{"id":"eral","name":"Prawn leaf meal","about":"Prawn curry, fried prawns, buttermilk curry and rice, packed in a banana leaf","price":560,"part":"Fish","heat":2,"daily":5,"on":true,"photo":"photos/eral.webp"},
+{"id":"kappa","name":"Kappa and fried fish","about":"Mashed tapioca with coconut, beside fish fried in curry leaves","price":390,"part":"Fish","heat":2,"daily":7,"on":true,"photo":"photos/kappa.webp"},
+{"id":"kadal","name":"Kadal meal","about":"Fried fish over rice with seven small bowls and a papad. The one to order first","price":650,"part":"Fish","heat":2,"daily":12,"on":true,"photo":"photos/kadal.webp"},
+{"id":"fry","name":"Fried fish meal","about":"Masala-fried fish, rice with yellow curry, green beans and a red chilli roast","price":440,"part":"Fish","heat":3,"daily":10,"on":true,"photo":"photos/fry.webp"},
+{"id":"meal","name":"Fish and rice","about":"Rice with vegetable curry, a small fried fish and two dry vegetable sides","price":340,"part":"Fish","heat":2,"daily":15,"on":true,"photo":"photos/meal.webp"},
+{"id":"masala","name":"Village fish masala","about":"Small fish steaks in a brown onion gravy, finished with coriander","price":460,"part":"Fish","heat":2,"daily":null,"on":true,"photo":"photos/masala.webp"},
+{"id":"kanava","name":"Squid rings","about":"Crumbed and fried, with a sweet chilli dip and a few salad leaves","price":380,"part":"Fish","heat":1,"daily":0,"on":true,"photo":"photos/kanava.webp"},
+{"id":"vadai","name":"Medu vadai","about":"Crisp lentil rings, soft inside, with sambar and coconut chutney","price":160,"part":"Vegetarian","heat":1,"daily":null,"on":true,"photo":"photos/vadai.webp"},
+{"id":"ilai","name":"Vegetarian leaf meal","about":"Rice, sambar and about a dozen sides on a banana leaf. Refills are free","price":380,"part":"Vegetarian","heat":1,"daily":20,"on":true,"photo":"photos/ilai.webp"},
+{"id":"payasam","name":"Paal payasam","about":"Rice and milk cooked down slowly with cashew and cardamom","price":180,"part":"Sweet","heat":0,"daily":null,"on":true,"photo":"photos/payasam.webp"},
+{"id":"pazham","name":"Pazham pori and pradhaman","about":"Banana fritters with a warm jaggery and coconut milk pudding","price":220,"part":"Sweet","heat":0,"daily":9,"on":true,"photo":"photos/pazham.webp"}],
+"bookings":[
+{"day":0,"table":"4","start":750,"party":3,"name":"Meera Joshi","phone":"9000000031"},{"day":0,"table":"1","start":780,"party":2,"name":"Arjun Rao","phone":"9000000032","source":"phone"},{"day":0,"table":"8","start":780,"party":5,"name":"Lakshmi Nair","phone":"9000000033","note":"One high chair"},
+{"day":0,"table":"2","start":1170,"party":2,"name":"Farhan Ali","phone":"9000000034"},{"day":0,"table":"6","start":1200,"party":4,"name":"Divya Shetty","phone":"9000000035","note":"Peanut allergy"},{"day":0,"table":"9","start":1200,"party":8,"name":"Thomas Kurian","phone":"9000000036","source":"phone","note":"Birthday"},{"day":0,"table":"3","start":1230,"party":2,"name":"Neha Kulkarni","phone":"9000000037"},{"day":0,"table":"5","start":1260,"party":3,"name":"Vikram Das","phone":"9000000038"},
+{"day":1,"table":"7","start":780,"party":4,"name":"Kavya Menon","phone":"9000000039"},{"day":1,"table":"8","start":1200,"party":6,"name":"Joseph Mathew","phone":"9000000040"},{"day":1,"table":"1","start":1200,"party":2,"name":"Tara Iyer","phone":"9000000041"},{"day":2,"table":"9","start":780,"party":7,"name":"Anita Bose","phone":"9000000042","source":"phone"},{"day":2,"table":"4","start":1230,"party":4,"name":"Sana Sheikh","phone":"9000000043"}]}
